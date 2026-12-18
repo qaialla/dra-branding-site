@@ -1,0 +1,16 @@
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  color: var(--color-ink);
+  background: var(--color-ivory);
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 3px; }
+
+::selection { background: var(--color-gold-300); color: var(--color-navy-900); }

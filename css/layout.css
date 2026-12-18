@@ -1,0 +1,41 @@
+.container {
+  width: min(100% - 2 * var(--space-m), var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-xl); }
+
+.section--dark {
+  background: var(--color-navy-900);
+  color: var(--color-ivory);
+}
+
+.section__header {
+  max-width: 40rem;
+  margin-bottom: var(--space-l);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Grade responsiva sem media query: as colunas se ajustam ao espaço. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-m);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-m);
+  counter-reset: step;
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 60rem) {
+  .contact { grid-template-columns: 1fr 1.3fr; align-items: start; }
+}
