@@ -1,51 +1,3 @@
-/* ================= Abertura ================= */
-.loader { display: none; }
-.js .loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: end start;
-  padding: var(--gutter);
-  background: var(--black);
-  /* Trava de segurança: se o script falhar, a abertura some sozinha. */
-  animation: loader-failsafe 0s 5s forwards;
-}
-.loader__mono { position: absolute; top: 50%; left: 50%; width: min(38vw, 15rem); translate: -50% -55%; color: var(--gold); }
-.loader__inner { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
-.loader__brand { width: clamp(9rem, 7rem + 8vw, 15rem); height: auto; }
-.loader__count { font-family: var(--font-display); font-size: var(--step-hero); line-height: 0.8; font-variant-numeric: tabular-nums; }
-@keyframes loader-failsafe { to { visibility: hidden; opacity: 0; } }
-
-/* ================= Cursor ================= */
-.cursor { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 95;
-    display: grid;
-    place-items: center;
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
-    border-radius: 50%;
-    background: var(--gold);
-    pointer-events: none;
-    transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out), margin 0.4s var(--ease-out);
-  }
-  .cursor span {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--black);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .cursor.is-big { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
-  .cursor.is-big span { opacity: 1; }
-}
-
 /* ================= Cabeçalho ================= */
 .header {
   position: fixed;
@@ -57,34 +9,23 @@
   height: var(--header-h);
   padding-inline: var(--gutter);
   color: var(--white);
-  transition: background 0.5s var(--ease-out), height 0.5s var(--ease-out);
+  transition: background-color 300ms ease, height 300ms var(--ease-out);
 }
-/* Ao rolar, o cabeçalho ganha fundo preto translúcido: legível sobre seções brancas e pretas. */
-.header.is-scrolled { height: 4rem; background: rgb(0 0 0 / 0.82); backdrop-filter: blur(12px); }
+.header.is-scrolled { height: 4rem; background: rgb(0 0 0 / 0.78); backdrop-filter: blur(14px); }
 .brand { display: flex; align-items: center; gap: 0.75rem; }
 .brand__mono { width: 2.6rem; height: 2.4rem; color: var(--gold); }
 .brand__wordmark { width: 8.5rem; height: auto; }
 
-.nav__list { display: flex; gap: clamp(1.25rem, 3vw, 3rem); }
-.nav__list a { position: relative; display: inline-block; overflow: hidden; }
-/* Rolagem do texto no hover: a palavra sobe e uma cópia entra por baixo. */
-.nav__list a span { display: block; transition: translate 0.5s var(--ease-out); }
-.nav__list a span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
-.nav__list a:hover span { translate: 0 -100%; }
+.nav__list { display: flex; gap: clamp(1.25rem, 3vw, 2.75rem); font-size: 0.9rem; letter-spacing: 0.02em; }
+.nav__list a { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
+/* A palavra sobe e uma cópia dourada entra por baixo. */
+.nav__list a span { display: block; transition: translate 300ms var(--ease-out); }
+.nav__list a span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--gold); }
+@media (hover: hover) and (pointer: fine) { .nav__list a:hover span { translate: 0 -100%; } }
 
 .menu-button { display: none; }
-
 @media (max-width: 47.99rem) {
-  .menu-button {
-    display: block;
-    position: relative;
-    z-index: 2;
-    padding: 0.5rem 0;
-    background: none;
-    border: 0;
-    font-weight: 500;
-    cursor: pointer;
-  }
+  .menu-button { display: block; position: relative; z-index: 2; padding: 0.5rem 0; background: none; border: 0; color: inherit; font-weight: 500; cursor: pointer; }
   .nav {
     position: fixed;
     inset: 0;
@@ -92,204 +33,217 @@
     place-items: center start;
     padding: var(--gutter);
     background: var(--black);
-    clip-path: circle(0% at calc(100% - 2.5rem) 2.5rem);
-    transition: clip-path 0.8s var(--ease-out);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 400ms var(--ease-in-out);
   }
-  .nav.is-open { clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem); }
-  .nav__list { flex-direction: column; gap: 0.5rem; font-family: var(--font-display); font-size: var(--step-3); }
+  .nav.is-open { clip-path: inset(0 0 0 0); }
+  .nav__list { flex-direction: column; gap: 0.5rem; font-family: var(--font-display); font-size: var(--step-3); letter-spacing: -0.02em; }
+}
+
+/* ================= Botões e links ================= */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 1.05rem 2.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+.button:active { transform: scale(0.97); }
+.button--gold { background: var(--gold); color: var(--black); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--gold); color: var(--black); }
+  .button--gold:hover { background: var(--white); }
+}
+.button[disabled] { opacity: 0.6; cursor: progress; }
+
+.link { position: relative; color: var(--gold); font-weight: 500; }
+.link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: scale 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover::after { scale: 0 1; }
 }
 
 /* ================= Hero ================= */
 .hero {
-  position: relative;
-  min-height: 100svh;
   display: grid;
-  align-content: center;
-  gap: var(--space-m);
+  gap: var(--space-l);
+  align-items: end;
+  min-height: 100svh;
   padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
-  overflow: hidden;
 }
+/* Esconde o hero só até a abertura começar; trava de segurança se o script falhar. */
+.js .hero { visibility: hidden; animation: reveal-failsafe 0s 3s forwards; }
+@keyframes reveal-failsafe { to { visibility: visible; } }
 
-
-.hero__title {
-  position: relative;
-  max-width: 12ch;
-  font-size: var(--step-hero);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
+.hero__copy { display: grid; gap: var(--space-m); align-content: end; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.eyebrow span { color: var(--stone); }
+.hero__title { font-size: var(--step-hero); line-height: 0.92; letter-spacing: -0.045em; }
 .hero__line { display: block; }
+.hero__line em { padding-right: 0.06em; }
+.hero__lead { max-width: 36ch; font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); }
 
-.hero__aside {
-  position: relative;
+/* A foto nunca empurra o título para fora da primeira tela. */
+.hero__portrait { position: relative; justify-self: center; width: min(100%, 26rem, calc((100svh - var(--header-h) - 9rem) * 0.75)); }
+.hero__portrait picture { display: block; overflow: hidden; border-radius: 999px 999px 0 0; }
+.hero__portrait img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%; }
+.hero__portrait figcaption {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-m);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-dark);
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
 }
-@media (min-width: 48rem) {
-  /* No desktop o botão fica à direita, na altura do título, equilibrando a composição. */
-  .orb { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; width: 11rem; }
-}
-.hero__lead { max-width: 34ch; font-size: var(--step-0); line-height: 1.55; color: rgb(255 255 255 / 0.75); }
-.hero__scroll { position: absolute; left: var(--gutter); bottom: var(--space-m); font-size: var(--step--1); color: var(--stone); }
-.hero__scroll span { display: inline-block; animation: nudge 2.4s var(--ease-out) infinite; }
-@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
-@media (max-width: 47.99rem) { .hero__scroll { display: none; } }
+.hero__portrait figcaption span { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
 
-/* Botão circular magnético com anel de texto girando em volta */
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: 1.35fr 1fr; column-gap: var(--space-xl); padding-top: calc(var(--header-h) + var(--space-m)); }
+  .hero__portrait { justify-self: end; }
+}
+
+/* Selo circular: anel de texto girando em volta do monograma */
 .orb {
-  position: relative;
+  position: absolute;
+  left: -3.5rem;
+  bottom: 18%;
   display: grid;
   place-items: center;
-  width: 9.5rem;
+  width: 10rem;
   aspect-ratio: 1;
   color: var(--black);
+  transition: transform 160ms var(--ease-out);
 }
-.orb__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orb__ring text { font-family: var(--font-body); font-size: 10.5px; letter-spacing: 0.24em; fill: var(--gold); }
-.orb__core {
-  display: grid;
-  place-items: center;
-  gap: 0.2rem;
-  width: 68%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--gold);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  transition: background 0.4s var(--ease-out), scale 0.4s var(--ease-out);
-}
+.orb:active { transform: scale(0.97); }
+.orb__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: spin 24s linear infinite; }
+.orb__ring text { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.24em; fill: var(--gold); }
+.orb__core { display: grid; place-items: center; align-content: center; gap: 0.2rem; width: 68%; aspect-ratio: 1; border-radius: 50%; background: var(--gold); font-size: 0.74rem; font-weight: 600; line-height: 1.15; text-align: center; transition: background-color 200ms ease, transform 300ms var(--ease-out); }
 .orb__mono { width: 1.6rem; height: 1.5rem; color: var(--black); }
 .orb__text { max-width: 9ch; }
-.orb:hover .orb__core { background: var(--white); scale: 1.06; }
+@media (hover: hover) and (pointer: fine) {
+  .orb:hover .orb__core { background: var(--white); transform: scale(1.06); }
+}
+@media (max-width: 40rem) { .orb { left: auto; right: -0.5rem; width: 8.5rem; } }
+@keyframes spin { to { rotate: 360deg; } }
 
-/* ================= Faixas de palavras ================= */
+/* ================= Faixa de palavras ================= */
 .marquee {
-  display: block;
   overflow: hidden;
-  padding-block: 0.9rem;
-  background: var(--white);
-  color: var(--black);
+  padding-block: 1.4rem;
+  border-block: 1px solid var(--line-dark);
   white-space: nowrap;
 }
 .marquee__track { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; will-change: transform; }
-.marquee__track span { font-family: var(--font-display); font-size: var(--step-1); }
+.marquee__track span { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; }
 .marquee__track i { font-style: normal; color: var(--gold); font-size: 0.8rem; }
 
-.marquee--cta { padding-block: 1.4rem; background: var(--gold); }
-.marquee--cta .marquee__track span { font-size: var(--step-2); }
-.marquee--cta .marquee__track i { color: var(--black); }
-
 /* ================= Manifesto ================= */
-.manifesto { padding-block: var(--space-xl); }
+.manifesto { display: grid; justify-items: center; text-align: center; }
 .manifesto__text {
-  max-width: 30ch;
+  max-width: 26ch;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.6rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
-.manifesto__sign { margin-top: var(--space-m); color: var(--gold); font-size: var(--step--1); letter-spacing: 0.02em; }
+.manifesto__sign { margin-top: var(--space-m); color: var(--gold); font-family: var(--font-display); font-style: italic; font-size: var(--step-1); }
 
-/* ================= Serviços (rolagem horizontal) ================= */
-.services { padding-block: var(--space-xl); overflow: hidden; }
-.services__intro { display: grid; gap: var(--space-s); max-width: 40rem; margin-bottom: var(--space-l); }
-.services__intro p { color: #444; }
+/* ================= A fundadora ================= */
+.founder { display: grid; gap: var(--space-l); }
+.founder__portrait { overflow: hidden; align-self: start; }
+.founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.founder__text { display: grid; gap: var(--space-m); align-content: start; }
+.founder__text .label { margin-bottom: 0; }
+.founder__text > p { max-width: 52ch; color: #3a3a3a; line-height: 1.7; }
+.founder__lead { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.25; letter-spacing: -0.02em; color: var(--black) !important; }
+.founder__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-m); padding-block: var(--space-m); border-block: 1px solid var(--line-light); }
+.founder__facts dt { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-3); color: var(--gold-deep); line-height: 1; letter-spacing: -0.03em; }
+.founder__facts dd { margin: 0.5rem 0 0; font-size: var(--step--1); color: #555; }
+.founder__book cite { font-family: var(--font-display); font-style: italic; font-size: 1.15em; color: var(--black); }
+.founder__signature { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--gold-deep); line-height: 1; }
+@media (min-width: 64rem) {
+  .founder { grid-template-columns: 5fr 6fr; gap: var(--space-xl); }
+  .founder__portrait { position: sticky; top: calc(var(--header-h) + 1rem); }
+}
 
-.services__track { display: grid; gap: var(--space-m); }
+/* ================= Serviços: índice editorial ================= */
+.services__intro { display: grid; max-width: 44rem; margin-bottom: var(--space-l); }
+.services__intro .display { margin-bottom: var(--space-s); }
+.services__intro p:last-child { color: #555; font-size: var(--step-1); }
+.services__list { border-top: 1px solid var(--black); }
 .service {
   position: relative;
   display: grid;
-  align-content: end;
-  gap: 0.75rem;
-  min-height: 15rem;
-  padding: var(--space-m);
-  border-top: 1px solid var(--black);
-  overflow: hidden;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.5rem var(--space-m);
+  padding: var(--space-m) 0;
+  border-bottom: 1px solid var(--line-light);
+  isolation: isolate;
 }
-.service h3 { font-size: var(--step-2); max-width: 14ch; line-height: 1.05; }
-.service p { max-width: 34ch; color: #555; font-size: var(--step--1); line-height: 1.6; }
-
+.service__num { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--gold-deep); padding-top: 0.6em; }
+.service h3 { font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; transition: translate 300ms var(--ease-out); }
+.service p { grid-column: 2; max-width: 40ch; color: #555; line-height: 1.6; }
 @media (min-width: 64rem) {
-  .services__track { grid-template-columns: repeat(3, 1fr); }
-  /* Faixa horizontal só quando a animação está ativa; sem ela, grade normal e nada fica cortado. */
-  .has-motion .services { padding-bottom: 0; }
-  .has-motion .services__track { display: flex; width: max-content; gap: 0; }
-  .has-motion .service { width: min(30rem, 34vw); min-height: min(56svh, 30rem); border-top: 0; border-left: 1px solid var(--black); }
+  .service { grid-template-columns: 4rem 1.4fr 1fr; align-items: baseline; padding: 2.2rem 0; }
+  .service p { grid-column: 3; }
+}
+/* Hover: o preto sobe de baixo como uma tinta, sem animar cor de fundo. */
+@media (hover: hover) and (pointer: fine) {
+  .service::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -1);
+    z-index: -1;
+    background: var(--black);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 300ms var(--ease-out);
+  }
+  .service, .service p, .service__num { transition: color 200ms ease; }
+  .service:hover { color: var(--white); }
+  .service:hover::before { clip-path: inset(0 0 0 0); }
+  .service:hover p { color: var(--ink-soft); }
+  .service:hover .service__num { color: var(--gold); }
+  .service:hover h3 { translate: 0.75rem 0; }
 }
 
-/* ================= Método (cartas empilhadas) ================= */
-.method { padding: var(--space-xl) var(--gutter); }
+/* ================= Método ================= */
 .method__title { max-width: 14ch; margin-bottom: var(--space-l); }
-.method__stack { display: grid; gap: var(--space-m); }
-.method__card {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-m);
-  align-items: start;
-  min-height: 15rem;
-  padding: var(--space-l) var(--space-m);
-  background: var(--white);
-  color: var(--black);
-  transform-origin: center top;
-}
-.method__card:nth-child(even) { background: #f4efe7; }
-.method__num { font-family: var(--font-display); font-size: var(--step-3); line-height: 0.9; color: var(--gold-deep); }
-.method__card h3 { font-size: var(--step-2); margin-bottom: 0.75rem; }
-.method__card p { max-width: 44ch; line-height: 1.6; color: #444; }
-@media (max-width: 40rem) { .method__card { grid-template-columns: 1fr; } }
-
-/* ================= Projeto ================= */
-.project { padding: var(--space-xl) var(--gutter); }
-.project__frame { overflow: hidden; }
-.project__visual {
-  display: grid;
-  place-content: center;
-  gap: 1rem;
-  min-height: 64svh;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 120%, rgb(201 164 92 / 0.35), transparent 60%),
-    var(--graphite);
-}
-.project__wordmark { font-family: var(--font-display); font-size: var(--step-3); letter-spacing: 0.4em; padding-left: 0.4em; color: var(--gold-light); }
-.project__slogan { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--white); }
-.project__info {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 36rem;
-  margin-top: var(--space-m);
-  margin-left: auto;
-}
-.project__info h3 { font-size: var(--step-2); }
-.project__info p { color: rgb(255 255 255 / 0.7); }
-
-.link { justify-self: start; position: relative; color: var(--gold); font-weight: 600; }
-.link::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -3px;
-  height: 1px;
-  background: currentColor;
-  transform-origin: right;
-  transition: scale 0.5s var(--ease-out);
-}
-.link:hover::after { scale: 0 1; }
+.method__rail { height: 1px; background: var(--line-dark); margin-bottom: var(--space-m); }
+.method__rail span { display: block; height: 100%; background: var(--gold); transform-origin: left; }
+.method__steps { display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.method__num { display: block; margin-bottom: var(--space-m); font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--gold); }
+.method__step h3 { font-size: var(--step-2); margin-bottom: 0.75rem; }
+.method__step p { max-width: 32ch; line-height: 1.65; color: var(--ink-soft); }
 
 /* ================= Contato ================= */
-.contact__intro { display: grid; gap: var(--space-m); }
-.contact__intro p { max-width: 34ch; color: #444; font-size: var(--step-1); line-height: 1.4; }
+.contact { display: grid; gap: var(--space-l); }
+.contact__intro { display: grid; gap: var(--space-m); align-content: start; }
+.contact__intro .label { margin-bottom: 0; }
+.contact__intro p:not(.label) { max-width: 34ch; color: #444; font-size: var(--step-1); line-height: 1.45; }
+.contact__portrait { width: min(70%, 17rem); overflow: hidden; border-radius: 999px 999px 0 0; }
+.contact__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+@media (min-width: 64rem) { .contact { grid-template-columns: 1fr 1.1fr; column-gap: var(--space-xl); align-items: start; } }
 
-.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-m) var(--space-l); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-m) var(--space-l); align-content: start; }
 .form__field { display: grid; gap: 0.25rem; }
 .form__field--full, .form .button, .form__status { grid-column: 1 / -1; }
-.form label { font-size: var(--step--1); color: #555; }
+.form label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
 .form input, .form select, .form textarea {
   width: 100%;
   padding: 0.6rem 0;
@@ -297,96 +251,34 @@
   border-bottom: 1px solid var(--black);
   border-radius: 0;
   background: transparent;
-  font-size: var(--step-1);
-  transition: border-color 0.3s;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
-.form textarea { resize: vertical; }
-.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.form textarea { resize: vertical; font-size: var(--step-1); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-bottom-color: var(--gold-deep); box-shadow: 0 1px 0 var(--gold-deep); }
 .form :user-invalid, .form [aria-invalid="true"] { border-bottom-color: var(--error); }
 .form__error { min-height: 1.2em; font-size: var(--step--1); color: var(--error); }
 .form__status { font-weight: 500; }
 .form__status.is-success { color: #1b7f3b; }
 .form__status.is-error { color: var(--error); }
 
-.button {
-  justify-self: start;
-  padding: 1.1rem 2.4rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--black);
-  color: var(--white);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out);
-}
-.button:hover { background: var(--gold); color: var(--black); }
-.button[disabled] { opacity: 0.6; cursor: progress; }
-
 /* ================= Rodapé ================= */
 .footer { padding: var(--space-l) var(--gutter) var(--space-m); overflow: hidden; }
-.footer__wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 9vw, 8rem);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--gold);
-  white-space: nowrap;
-}
-.footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-s);
-  margin-top: var(--space-m);
-  font-size: var(--step--1);
-  color: var(--stone);
-}
+.footer__wordmark { font-family: var(--font-display); font-size: clamp(3rem, 14.5vw, 15rem); line-height: 0.9; letter-spacing: -0.06em; color: var(--gold); white-space: nowrap; }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s); margin-top: var(--space-m); padding-top: var(--space-m); border-top: 1px solid var(--line-dark); font-size: var(--step--1); color: var(--stone); }
 .footer__social { display: flex; gap: var(--space-m); }
-.footer__social a:hover { color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .footer__social a:hover { color: var(--white); } }
 
-/* Palavras do manifesto e letras divididas pelo SplitText */
 .split-line { overflow: hidden; }
 
-/* ================= Monograma DB (símbolo reutilizado) ================= */
-#mono-db path, .loader__mono path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#mono-db .mono-arc, .loader__mono .mono-arc { stroke-width: 0.9; }
-#mono-db .mono-star, .loader__mono .mono-star { fill: currentColor; stroke: none; }
+/* ================= Monograma DB ================= */
+#mono-db path { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+#mono-db .mono-arc { stroke-width: 0.9; }
+#mono-db .mono-star { fill: currentColor; stroke: none; }
 
-/* ================= A fundadora ================= */
-.founder {
-  display: grid;
-  gap: var(--space-l);
-  padding: var(--space-xl) var(--gutter);
-  background: var(--white);
-  color: var(--black);
+/* Movimento reduzido: nada gira nem desliza. */
+@media (prefers-reduced-motion: reduce) {
+  .orb__ring { animation: none; }
+  .nav { transition: none; }
 }
-.founder__portrait { overflow: hidden; align-self: start; }
-.founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-.founder__text { display: grid; gap: var(--space-m); align-content: start; }
-.founder__text > p { max-width: 52ch; color: #333; }
-.founder__lead { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.35; letter-spacing: -0.015em; color: var(--black) !important; }
-.founder__facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-m);
-  padding-block: var(--space-m);
-  border-block: 1px solid var(--black);
-}
-.founder__facts dt { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-2); color: var(--gold-deep); line-height: 1; }
-.founder__facts dd { margin: 0.35rem 0 0; font-size: var(--step--1); color: #555; }
-.founder__book cite { font-family: var(--font-display); font-style: italic; font-size: 1.15em; color: var(--black); }
-.founder__signature { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--gold-deep); line-height: 1; }
-
-@media (min-width: 64rem) {
-  .founder { grid-template-columns: 5fr 6fr; gap: var(--space-xl); align-items: start; }
-  .founder__portrait { position: sticky; top: calc(var(--header-h) + 1rem); }
-}
-
-@media (max-width: 47.99rem) {
-  

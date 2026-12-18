@@ -17,14 +17,23 @@
   --step-1: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
   --step-2: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
   --step-3: clamp(1.9rem, 1.45rem + 2vw, 3.2rem);
-  --step-hero: clamp(2.7rem, 1.6rem + 4.6vw, 6rem);
+  --step-hero: clamp(3.2rem, 1.4rem + 7vw, 8.75rem);
 
   --gutter: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
+  --space-xs: 0.5rem;
   --space-s: 1rem;
   --space-m: 1.75rem;
   --space-l: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   --space-xl: clamp(4.5rem, 3rem + 6vw, 8.5rem);
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ivory: #f4efe7;
+  --ink-soft: rgb(255 255 255 / 0.62);
+  --line-dark: rgb(255 255 255 / 0.14);
+  --line-light: rgb(0 0 0 / 0.14);
+  --step-display: clamp(2.4rem, 1.4rem + 4vw, 5.2rem);
+
+  /* Curvas fortes (Emil Kowalski): ease-out para entradas, ease-in-out para movimento na tela. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --header-h: 5rem;
 }

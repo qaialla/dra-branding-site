@@ -1,17 +1,4 @@
-/* Seções com fundo branco: o texto inverte para preto. */
-.manifesto, .services, .contact { padding-inline: var(--gutter); }
-
-.services, .contact {
-  background: var(--white);
-  color: var(--black);
-}
-
-.contact {
-  display: grid;
-  gap: var(--space-l);
-  padding-block: var(--space-xl);
-}
-
-@media (min-width: 64rem) {
-  .contact { grid-template-columns: 1fr 1fr; align-items: end; }
-}
+/* Ritmo de seções: preto (hero, manifesto, método), marfim (fundadora, contato), branco (serviços). */
+.manifesto, .services, .method, .contact, .founder { padding: var(--space-xl) var(--gutter); }
+.services { background: var(--white); color: var(--black); }
+.founder, .contact { background: var(--ivory); color: var(--black); }

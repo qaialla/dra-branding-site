@@ -21,13 +21,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/main.css?v=4">
+  <link rel="preload" as="image" href="assets/img/qaialla-hero.webp" type="image/webp">
+  <link rel="stylesheet" href="css/main.css?v=5">
 
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/SplitText.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 
   <script type="application/ld+json">
   {
@@ -52,16 +53,6 @@
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <div class="loader" aria-hidden="true" data-loader>
-    <svg class="loader__mono" viewBox="0 0 120 112" data-loader-mono><path d="M14 22V82"/><path d="M14 22H34A30 30 0 0 1 34 82H14"/><path d="M46 42V102"/><path d="M46 42H64A14 14 0 0 1 64 70H46"/><path d="M46 70H67A16 16 0 0 1 67 102H46"/><path class="mono-arc" d="M30 13A56 56 0 0 1 90 30"/><path class="mono-star" d="M97 28Q98.2 35.8 106 37Q98.2 38.2 97 46Q95.8 38.2 88 37Q95.8 35.8 97 28Z"/></svg>
-    <div class="loader__inner">
-      <img class="loader__brand" src="assets/img/wordmark-dra-branding.png" alt="" width="461" height="119">
-      <span class="loader__count" data-loader-count>0</span>
-    </div>
-  </div>
-
-  <div class="cursor" aria-hidden="true" data-cursor><span data-cursor-label></span></div>
-
   <header class="header" data-header>
     <a class="brand" href="#inicio" aria-label="Dra. Branding, página inicial">
       <svg class="brand__mono" aria-hidden="true"><use href="#mono-db"/></svg>
@@ -77,7 +68,6 @@
         <li><a href="#fundadora">A fundadora</a></li>
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#metodo">Método</a></li>
-        <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -85,37 +75,44 @@
 
   <main id="conteudo">
     <section id="inicio" class="hero" data-hero>
-
-      <h1 class="hero__title" data-hero-title>
-        <span class="hero__line">Marcas que</span>
-        <span class="hero__line hero__line--indent">ninguém</span>
-        <span class="hero__line">esquece.</span>
-      </h1>
-
-      <div class="hero__aside">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hero-fade>Gestão de marcas pessoais <span>Brasil · EUA · Portugal</span></p>
+        <h1 class="hero__title" data-hero-title>
+          <span class="hero__line">Marcas que</span>
+          <span class="hero__line"><em>ninguém</em></span>
+          <span class="hero__line">esquece.</span>
+        </h1>
         <p class="hero__lead" data-hero-fade>Estratégia, identidade visual e tecnologia para quem precisa transmitir valor antes de falar de preço.</p>
-        <a class="orb" href="#contato" data-magnetic data-cursor-text="Vamos" data-hero-fade>
-          <svg class="orb__ring" viewBox="0 0 200 200" aria-hidden="true" data-seal-ring>
+        <div class="hero__actions" data-hero-fade>
+          <a class="button button--gold" href="#contato">Agendar diagnóstico</a>
+          <a class="link" href="#metodo">Conhecer o método</a>
+        </div>
+      </div>
+
+      <figure class="hero__portrait" data-hero-portrait>
+        <picture>
+          <source srcset="assets/img/qaialla-hero.webp" type="image/webp">
+          <img src="assets/img/qaialla-hero.jpg" alt="Qaialla Pereira, fundadora da Dra. Branding, de colete e blazer cinza com colar de pérolas." width="727" height="1038" fetchpriority="high" data-hero-img>
+        </picture>
+        <figcaption>Qaialla Pereira <span>Fundadora</span></figcaption>
+        <a class="orb" href="#contato" data-magnetic>
+          <svg class="orb__ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="ring-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
             <text><textPath href="#ring-path">gestão de marcas com alma ✦ Brasil ✦ EUA ✦ Portugal ✦</textPath></text>
           </svg>
-          <span class="orb__core">
-            <svg class="orb__mono" aria-hidden="true"><use href="#mono-db"/></svg>
-            <span class="orb__text">Agendar diagnóstico</span>
-          </span>
+          <span class="orb__core"><svg class="orb__mono" aria-hidden="true"><use href="#mono-db"/></svg><span class="orb__text">Agendar diagnóstico</span></span>
         </a>
-      </div>
-
-      <p class="hero__scroll" data-hero-fade><span>Role para conhecer</span></p>
+      </figure>
     </section>
 
     <div class="marquee" aria-hidden="true" data-marquee>
       <div class="marquee__track" data-marquee-track>
-        <span>Branding</span><i>✦</i><span>Identidade visual</span><i>✦</i><span>Redes sociais</span><i>✦</i><span>Tráfego pago</span><i>✦</i><span>Sites</span><i>✦</i><span>Automações com IA</span><i>✦</i>
+        <span>Branding</span><i>✦</i><span><em>Identidade visual</em></span><i>✦</i><span>Redes sociais</span><i>✦</i><span><em>Tráfego pago</em></span><i>✦</i><span>Sites</span><i>✦</i><span><em>Automações com IA</em></span><i>✦</i>
       </div>
     </div>
 
     <section class="manifesto" aria-label="Manifesto">
+      <p class="label">(01) Manifesto</p>
       <p class="manifesto__text" data-manifesto>Toda marca tem uma história. Poucas sabem contá-la. Nós diagnosticamos o que torna você único, traduzimos isso em identidade e colocamos essa identidade para trabalhar em cada post, campanha e conversa de venda.</p>
       <p class="manifesto__sign">Qaialla Pereira, fundadora</p>
     </section>
@@ -124,12 +121,13 @@
       <figure class="founder__portrait" data-founder-portrait>
         <picture>
           <source srcset="assets/img/qaialla-pereira.webp" type="image/webp">
-          <img src="assets/img/qaialla-pereira.jpg" alt="Qaialla Pereira, fundadora da Dra. Branding, de terninho vermelho e joias douradas, sorrindo com a mão no queixo." width="1000" height="1250" loading="lazy" data-founder-img>
+          <img src="assets/img/qaialla-pereira.jpg" alt="Qaialla Pereira de terninho vermelho e joias douradas, sorrindo com a mão no queixo." width="1000" height="1250" loading="lazy" data-founder-img>
         </picture>
       </figure>
 
       <div class="founder__text">
-        <h2 id="fundadora-titulo" class="display">A mente por trás da Dra. Branding</h2>
+        <p class="label">(02) A fundadora</p>
+        <h2 id="fundadora-titulo" class="display">A mente por trás da Dra.&nbsp;Branding</h2>
         <p class="founder__lead" data-founder-lead>Qaialla Pereira une o olhar de publicitária, a escuta de psicanalista e quase vinte anos fechando negócios de alto padrão. É dessa mistura que nascem marcas com alma.</p>
         <p>Formada em Publicidade, é escritora, palestrante, psicanalista e terapeuta. Liderou times de vendas em resorts e incorporadoras de alto padrão, formou-se treinadora comportamental pelo Método Treinador Implacável e hoje leva estratégia, branding e inteligência artificial a profissionais no Brasil, nos Estados Unidos e em Portugal.</p>
         <dl class="founder__facts">
@@ -142,88 +140,46 @@
       </div>
     </section>
 
-    <section id="servicos" class="services" aria-labelledby="servicos-titulo" data-services>
+    <section id="servicos" class="services" aria-labelledby="servicos-titulo">
       <div class="services__intro">
+        <p class="label">(03) Serviços</p>
         <h2 id="servicos-titulo" class="display">O tratamento</h2>
         <p>Seis frentes que trabalham juntas. Você contrata uma, algumas ou a marca inteira.</p>
       </div>
 
-      <div class="services__track" data-services-track>
-        <article class="service">
-          <h3>Branding e posicionamento</h3>
-          <p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p>
-        </article>
-        <article class="service">
-          <h3>Identidade visual</h3>
-          <p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p>
-        </article>
-        <article class="service">
-          <h3>Redes sociais</h3>
-          <p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p>
-        </article>
-        <article class="service">
-          <h3>Tráfego pago</h3>
-          <p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p>
-        </article>
-        <article class="service">
-          <h3>Sites e landing pages</h3>
-          <p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p>
-        </article>
-        <article class="service">
-          <h3>Automações com IA</h3>
-          <p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="metodo" class="method" aria-labelledby="metodo-titulo">
-      <h2 id="metodo-titulo" class="display method__title">Do diagnóstico ao crescimento</h2>
-      <ol class="method__stack">
-        <li class="method__card" data-stack-card>
-          <span class="method__num">1</span>
-          <div><h3>Diagnóstico</h3><p>Entrevista, análise de mercado e leitura da sua presença atual. Saímos com o que precisa mudar e por quê.</p></div>
-        </li>
-        <li class="method__card" data-stack-card>
-          <span class="method__num">2</span>
-          <div><h3>Estratégia</h3><p>Posicionamento, público, mensagem e pilares de conteúdo, num documento que guia todas as decisões.</p></div>
-        </li>
-        <li class="method__card" data-stack-card>
-          <span class="method__num">3</span>
-          <div><h3>Criação</h3><p>Identidade visual, site e primeiras peças. Cada escolha estética responde a uma decisão estratégica.</p></div>
-        </li>
-        <li class="method__card" data-stack-card>
-          <span class="method__num">4</span>
-          <div><h3>Crescimento</h3><p>Gestão de redes, tráfego e automações, com relatórios mensais e ajustes a partir dos números.</p></div>
-        </li>
+      <ol class="services__list" data-services>
+        <li class="service"><span class="service__num">01</span><h3>Branding e posicionamento</h3><p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p></li>
+        <li class="service"><span class="service__num">02</span><h3>Identidade visual</h3><p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p></li>
+        <li class="service"><span class="service__num">03</span><h3>Redes sociais</h3><p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p></li>
+        <li class="service"><span class="service__num">04</span><h3>Tráfego pago</h3><p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p></li>
+        <li class="service"><span class="service__num">05</span><h3>Sites e landing pages</h3><p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p></li>
+        <li class="service"><span class="service__num">06</span><h3>Automações com IA</h3><p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p></li>
       </ol>
     </section>
 
-    <section id="projetos" class="project" aria-labelledby="projetos-titulo" data-project>
-      <h2 id="projetos-titulo" class="visually-hidden">Projetos</h2>
-      <div class="project__frame" data-project-frame>
-        <div class="project__visual" data-project-visual>
-          <span class="project__wordmark">AMBITION</span>
-          <span class="project__slogan">Vista sua ambição</span>
-        </div>
-      </div>
-      <div class="project__info">
-        <h3>Ambition, moda masculina</h3>
-        <p>Identidade visual completa, kit de marca e estratégia de Instagram para o pré-lançamento.</p>
-        <a class="link" href="https://www.instagram.com/drabranding.usa/" target="_blank" rel="noopener" data-cursor-text="Abrir">Ver no Instagram</a>
-      </div>
+    <section id="metodo" class="method" aria-labelledby="metodo-titulo" data-method>
+      <p class="label">(04) Método</p>
+      <h2 id="metodo-titulo" class="display method__title">Do diagnóstico ao <em>crescimento</em></h2>
+      <div class="method__rail" aria-hidden="true"><span data-method-line></span></div>
+      <ol class="method__steps">
+        <li class="method__step" data-method-step><span class="method__num">I</span><h3>Diagnóstico</h3><p>Entrevista, análise de mercado e leitura da sua presença atual. Saímos com o que precisa mudar e por quê.</p></li>
+        <li class="method__step" data-method-step><span class="method__num">II</span><h3>Estratégia</h3><p>Posicionamento, público, mensagem e pilares de conteúdo, num documento que guia todas as decisões.</p></li>
+        <li class="method__step" data-method-step><span class="method__num">III</span><h3>Criação</h3><p>Identidade visual, site e primeiras peças. Cada escolha estética responde a uma decisão estratégica.</p></li>
+        <li class="method__step" data-method-step><span class="method__num">IV</span><h3>Crescimento</h3><p>Gestão de redes, tráfego e automações, com relatórios mensais e ajustes a partir dos números.</p></li>
+      </ol>
     </section>
 
-    <a class="marquee marquee--cta" href="#contato" data-marquee data-marquee-reverse data-cursor-text="Vamos">
-      <span class="visually-hidden">Ir para o contato</span>
-      <span class="marquee__track" data-marquee-track aria-hidden="true">
-        <span>Vamos construir a sua marca</span><i>✦</i><span>Vamos construir a sua marca</span><i>✦</i>
-      </span>
-    </a>
-
-    <section id="contato" class="contact" aria-labelledby="contato-titulo">
+    <section id="contato" class="contact" aria-labelledby="contato-titulo" data-contact>
       <div class="contact__intro">
-        <h2 id="contato-titulo" class="display" data-split-heading>Conte sobre a sua marca</h2>
+        <p class="label">(05) Contato</p>
+        <h2 id="contato-titulo" class="display">Conte sobre a sua <em>marca</em></h2>
         <p>Respondemos em até um dia útil com os próximos passos e uma proposta de diagnóstico.</p>
+        <figure class="contact__portrait" data-contact-portrait>
+          <picture>
+            <source srcset="assets/img/qaialla-contato.webp" type="image/webp">
+            <img src="assets/img/qaialla-contato.jpg" alt="Qaialla Pereira sorrindo, de blazer branco e colar dourado." width="900" height="1125" loading="lazy">
+          </picture>
+        </figure>
       </div>
 
       <form class="form" data-lead-form novalidate>
@@ -253,7 +209,7 @@
           <label for="mensagem">Sobre o projeto</label>
           <textarea id="mensagem" name="message" rows="3" maxlength="1000"></textarea>
         </div>
-        <button class="button" type="submit" data-magnetic>Enviar mensagem</button>
+        <button class="button" type="submit">Enviar mensagem</button>
         <p class="form__status" role="status" data-form-status></p>
       </form>
     </section>

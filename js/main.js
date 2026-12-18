@@ -1,6 +1,6 @@
-import { API_URL } from "./config.js?v=4";
-import { validateLead } from "./validation.js?v=4";
-import { initMotion } from "./motion.js?v=4";
+import { API_URL } from "./config.js?v=5";
+import { validateLead } from "./validation.js?v=5";
+import { initMotion } from "./motion.js?v=5";
 
 initMotion();
 

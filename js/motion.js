@@ -1,220 +1,163 @@
-// Camada cinematográfica: GSAP + ScrollTrigger + SplitText + Lenis.
-// Tudo aqui é aprimoramento: sem essas bibliotecas (ou com movimento reduzido),
-// a página continua completa e legível.
+// Camada de movimento: GSAP + ScrollTrigger + SplitText + Lenis.
+// Princípio (Emil Kowalski): cada animação tem um propósito; entradas com ease-out forte,
+// só transform/opacity/clip-path, e nada bloqueia a leitura. Sem bibliotecas ou com
+// "reduzir movimento", a página aparece completa e estática.
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const EASE_OUT = "expo.out";
+const EASE_IN_OUT = "expo.inOut";
 
 export function initMotion() {
-  const loader = document.querySelector("[data-loader]");
+  const hero = document.querySelector("[data-hero]");
   if (!gsap || !ScrollTrigger || !SplitText || reduceMotion) {
-    loader?.remove();
+    hero.style.visibility = "visible";
     return;
   }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   document.documentElement.classList.add("has-motion");
 
-  const lenis = initSmoothScroll();
-  // Imagens que carregam depois mudam a altura da página: recalcula os gatilhos.
+  initSmoothScroll();
   window.addEventListener("load", () => ScrollTrigger.refresh());
   document.querySelectorAll("img[loading=lazy]").forEach((img) => img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
   initNavRoll();
-  if (finePointer) {
-    initCursor();
-    initMagnetic();
-  }
+  if (finePointer) initMagnetic();
 
-  // Fontes carregadas antes de dividir o texto, senão as quebras de linha mudam.
+  // Fontes primeiro, senão as quebras de linha do SplitText mudam depois.
   document.fonts.ready.then(() => {
-    playIntro(loader, lenis);
-    initMarquees();
+    playIntro(hero);
+    initMarquee();
     initManifesto();
     initFounder();
     initServices();
-    initMethodStack();
-    initProject();
+    initMethod();
+    initContact();
     initHeadings();
     initFooter();
   });
 }
 
 function initSmoothScroll() {
-  if (!Lenis) return null;
-  const lenis = new Lenis({ lerp: 0.09 });
+  if (!Lenis) return;
+  const lenis = new Lenis({ lerp: 0.1 });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
-
-  // Links internos usam a rolagem suave em vez do salto nativo.
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
       const target = document.querySelector(a.getAttribute("href"));
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+      lenis.scrollTo(target, { duration: 1.2 });
     });
   });
-  return lenis;
 }
 
-// ---------- Abertura: contador, cortina e título letra por letra ----------
-function playIntro(loader, lenis) {
-  // Dividir o h1 inteiro mantém o aria-label no título (leitores de tela leem a frase normal).
-  const title = new SplitText("[data-hero-title]", { type: "chars", charsClass: "char", mask: "chars" });
-  // A máscara corta descendentes (g, ç, q): folga embaixo compensada na margem.
+// ---------- Abertura: sem tela de carregamento; o conteúdo já é a abertura ----------
+function playIntro(hero) {
+  const title = new SplitText("[data-hero-title]", { type: "chars", mask: "chars" });
   gsap.set(title.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em" });
-  const counter = loader?.querySelector("[data-loader-count]");
-  const count = { value: 0 };
+  gsap.set(hero, { visibility: "visible" });
 
-  lenis?.stop();
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => lenis?.start() });
+  gsap.timeline({ defaults: { ease: EASE_OUT } })
+    .fromTo("[data-hero-portrait] picture", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.3, ease: EASE_IN_OUT }, 0)
+    .from("[data-hero-img]", { scale: 1.2, duration: 1.8 }, 0)
+    .from(title.chars, { yPercent: 105, duration: 1.1, stagger: 0.022 }, 0.15)
+    .from("[data-hero-fade]", { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.55)
+    .from("[data-hero-portrait] figcaption, .orb", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 0.9);
 
-  if (loader) {
-    // O monograma se desenha traço a traço enquanto o contador sobe.
-    const strokes = loader.querySelectorAll("[data-loader-mono] path:not(.mono-star)");
-    strokes.forEach((path) => {
-      const length = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-    });
-    tl.to(strokes, { strokeDashoffset: 0, duration: 1.5, stagger: 0.08, ease: "power2.inOut" }, 0)
-      .from(loader.querySelector(".mono-star"), { scale: 0, rotate: -180, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)" }, 1.1);
-    tl.to(count, {
-      value: 100,
-      duration: 1.9,
-      ease: "power2.inOut",
-      onUpdate: () => { counter.textContent = Math.round(count.value); },
-    }, 0)
-      .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" })
-      .add(() => loader.remove());
-  }
-
-  tl.from(title.chars, { yPercent: 110, rotate: 6, duration: 1.3, stagger: 0.035 }, loader ? "-=0.55" : 0)
-    .from("[data-hero-fade]", { y: 30, opacity: 0, duration: 1, stagger: 0.12 }, "-=1")
-    .from("[data-header]", { yPercent: -100, opacity: 0, duration: 1 }, "<");
-
-  // O selo gira sozinho e acelera conforme a rolagem.
-  // O anel de texto em volta do botão gira sozinho e acelera com a rolagem.
-  const spin = gsap.to("[data-seal-ring]", { rotation: "+=360", transformOrigin: "50% 50%", duration: 18, ease: "none", repeat: -1 });
-  ScrollTrigger.create({
-    onUpdate: (self) => {
-      gsap.to(spin, { timeScale: 1 + Math.abs(self.getVelocity()) / 300, duration: 0.3, overwrite: true });
-      gsap.to(spin, { timeScale: 1, duration: 1.2, delay: 0.3 });
-    },
-  });
-
-  // Título se afasta devagar ao rolar (parallax).
-  gsap.to("[data-hero-title]", {
-    yPercent: -18,
+  // Parallax leve: a foto desce mais devagar que a página.
+  gsap.to("[data-hero-img]", {
+    yPercent: 8,
     ease: "none",
-    scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true },
+    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
   });
 }
 
-// ---------- Faixas infinitas que reagem à direção da rolagem ----------
-function initMarquees() {
-  document.querySelectorAll("[data-marquee]").forEach((marquee) => {
-    const track = marquee.querySelector("[data-marquee-track]");
-    // Duplica o conteúdo para o loop não ter emenda.
-    track.innerHTML += track.innerHTML;
-    const reverse = marquee.hasAttribute("data-marquee-reverse");
-    const loop = gsap.fromTo(track,
-      { xPercent: reverse ? -50 : 0 },
-      { xPercent: reverse ? 0 : -50, duration: 28, ease: "none", repeat: -1 });
-
-    ScrollTrigger.create({
-      trigger: marquee,
-      start: "top bottom",
-      end: "bottom top",
-      onUpdate: (self) => {
-        const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 4);
-        gsap.to(loop, { timeScale: self.direction * boost, duration: 0.25, overwrite: true });
-        gsap.to(loop, { timeScale: self.direction, duration: 1, delay: 0.25 });
-      },
-    });
+// ---------- Faixa infinita que segue a direção da rolagem ----------
+function initMarquee() {
+  const marquee = document.querySelector("[data-marquee]");
+  const track = marquee.querySelector("[data-marquee-track]");
+  track.innerHTML += track.innerHTML;
+  const loop = gsap.to(track, { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
+  ScrollTrigger.create({
+    trigger: marquee,
+    start: "top bottom",
+    end: "bottom top",
+    onUpdate: (self) => gsap.to(loop, { timeScale: self.direction, duration: 0.6, overwrite: true }),
   });
 }
 
-// ---------- Manifesto: palavras acendem conforme a leitura ----------
+// ---------- Manifesto: as palavras acendem no ritmo da leitura ----------
 function initManifesto() {
   const split = new SplitText("[data-manifesto]", { type: "words" });
-  gsap.fromTo(split.words, { opacity: 0.15 }, {
+  gsap.fromTo(split.words, { opacity: 0.14 }, {
     opacity: 1,
     stagger: 0.1,
     ease: "none",
-    scrollTrigger: { trigger: "[data-manifesto]", start: "top 75%", end: "bottom 40%", scrub: true },
+    scrollTrigger: { trigger: "[data-manifesto]", start: "top 75%", end: "bottom 45%", scrub: true },
   });
 }
 
-// ---------- A fundadora: retrato revelado de baixo para cima, com parallax ----------
 function initFounder() {
-  gsap.fromTo("[data-founder-portrait]", { clipPath: "inset(100% 0% 0% 0%)" }, {
-    clipPath: "inset(0% 0% 0% 0%)",
-    duration: 1.6,
-    ease: "expo.inOut",
+  gsap.fromTo("[data-founder-portrait]", { clipPath: "inset(100% 0 0 0)" }, {
+    clipPath: "inset(0% 0 0 0)",
+    duration: 1.4,
+    ease: EASE_IN_OUT,
     scrollTrigger: { trigger: "[data-founder]", start: "top 70%" },
   });
-  gsap.fromTo("[data-founder-img]", { scale: 1.25 }, {
+  gsap.fromTo("[data-founder-img]", { scale: 1.15 }, {
     scale: 1,
     ease: "none",
     scrollTrigger: { trigger: "[data-founder]", start: "top bottom", end: "bottom top", scrub: true },
   });
   const lead = new SplitText("[data-founder-lead]", { type: "words" });
-  gsap.fromTo(lead.words, { opacity: 0.12 }, {
+  gsap.fromTo(lead.words, { opacity: 0.14 }, {
     opacity: 1,
     stagger: 0.1,
     ease: "none",
-    scrollTrigger: { trigger: "[data-founder-lead]", start: "top 80%", end: "bottom 45%", scrub: true },
+    scrollTrigger: { trigger: "[data-founder-lead]", start: "top 80%", end: "bottom 50%", scrub: true },
   });
 }
 
-// ---------- Serviços: seção fixa com rolagem horizontal (só desktop) ----------
+// ---------- Serviços: linhas entram em cascata curta, uma única vez ----------
 function initServices() {
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 64rem)", () => {
-    const track = document.querySelector("[data-services-track]");
-    const distance = () => track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track.parentElement).paddingLeft) * 2;
-    gsap.to(track, {
-      x: () => -distance(),
-      ease: "none",
-      scrollTrigger: {
-        trigger: "[data-services]",
-        start: "top top",
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-      },
-    });
+  const rows = gsap.utils.toArray("[data-services] .service");
+  gsap.from(rows, {
+    y: 24,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.06,
+    ease: EASE_OUT,
+    scrollTrigger: { trigger: "[data-services]", start: "top 80%" },
   });
 }
 
-// ---------- Método: cada carta encolhe quando a próxima chega ----------
-function initMethodStack() {
-  const cards = gsap.utils.toArray("[data-stack-card]");
-  cards.forEach((card, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    gsap.to(card, {
-      scale: 0.92,
-      filter: "brightness(0.55)",
-      ease: "none",
-      scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true },
-    });
+// ---------- Método: a linha dourada acompanha a rolagem e acende cada etapa ----------
+function initMethod() {
+  const steps = gsap.utils.toArray("[data-method-step]");
+  gsap.fromTo("[data-method-line]", { scaleX: 0 }, {
+    scaleX: 1,
+    ease: "none",
+    scrollTrigger: { trigger: "[data-method]", start: "top 60%", end: "bottom 80%", scrub: true },
+  });
+  gsap.from(steps, {
+    y: 24,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.1,
+    ease: EASE_OUT,
+    scrollTrigger: { trigger: steps[0], start: "top 85%" },
   });
 }
 
-// ---------- Projeto: a moldura abre como uma cortina de cinema ----------
-function initProject() {
-  gsap.fromTo("[data-project-frame]", { clipPath: "inset(18% 22% 18% 22%)" }, {
-    clipPath: "inset(0% 0% 0% 0%)",
-    ease: "none",
-    scrollTrigger: { trigger: "[data-project]", start: "top 85%", end: "top 10%", scrub: true },
-  });
-  gsap.fromTo("[data-project-visual]", { scale: 1.35 }, {
-    scale: 1,
-    ease: "none",
-    scrollTrigger: { trigger: "[data-project]", start: "top bottom", end: "bottom top", scrub: true },
+function initContact() {
+  gsap.fromTo("[data-contact-portrait]", { clipPath: "inset(100% 0 0 0)" }, {
+    clipPath: "inset(0% 0 0 0)",
+    duration: 1.3,
+    ease: EASE_IN_OUT,
+    scrollTrigger: { trigger: "[data-contact-portrait]", start: "top 85%" },
   });
 }
 
@@ -224,10 +167,10 @@ function initHeadings() {
     const split = new SplitText(heading, { type: "lines", linesClass: "split-line", mask: "lines" });
     gsap.set(split.masks, { paddingBottom: "0.12em", marginBottom: "-0.12em" });
     gsap.from(split.lines, {
-      yPercent: 110,
-      duration: 1.2,
-      stagger: 0.1,
-      ease: "expo.out",
+      yPercent: 105,
+      duration: 1.1,
+      stagger: 0.08,
+      ease: EASE_OUT,
       scrollTrigger: { trigger: heading, start: "top 85%" },
     });
   });
@@ -235,40 +178,27 @@ function initHeadings() {
 
 function initFooter() {
   gsap.from("[data-footer-wordmark]", {
-    xPercent: -12,
+    yPercent: 40,
+    opacity: 0.2,
     ease: "none",
     scrollTrigger: { trigger: "[data-footer-wordmark]", start: "top bottom", end: "bottom bottom", scrub: true },
   });
 }
 
-// ---------- Interações de mouse ----------
-function initCursor() {
-  const cursor = document.querySelector("[data-cursor]");
-  const label = cursor.querySelector("[data-cursor-label]");
-  const x = gsap.quickTo(cursor, "x", { duration: 0.5, ease: "power3" });
-  const y = gsap.quickTo(cursor, "y", { duration: 0.5, ease: "power3" });
-  window.addEventListener("pointermove", (e) => { x(e.clientX); y(e.clientY); });
-
-  document.querySelectorAll("[data-cursor-text]").forEach((el) => {
-    el.addEventListener("pointerenter", () => { label.textContent = el.dataset.cursorText; cursor.classList.add("is-big"); });
-    el.addEventListener("pointerleave", () => cursor.classList.remove("is-big"));
-  });
-}
-
+// Selo magnético: decorativo, só com mouse.
 function initMagnetic() {
   document.querySelectorAll("[data-magnetic]").forEach((el) => {
-    const x = gsap.quickTo(el, "x", { duration: 0.8, ease: "elastic.out(1, 0.4)" });
-    const y = gsap.quickTo(el, "y", { duration: 0.8, ease: "elastic.out(1, 0.4)" });
+    const x = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
+    const y = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
-      x((e.clientX - r.left - r.width / 2) * 0.4);
-      y((e.clientY - r.top - r.height / 2) * 0.4);
+      x((e.clientX - r.left - r.width / 2) * 0.25);
+      y((e.clientY - r.top - r.height / 2) * 0.25);
     });
     el.addEventListener("pointerleave", () => { x(0); y(0); });
   });
 }
 
-// Texto do menu "rola" no hover: duplica a palavra num span.
 function initNavRoll() {
   document.querySelectorAll(".nav__list a").forEach((a) => {
     const text = a.textContent;
