@@ -1,9 +1,10 @@
-/* Identidade: preto, branco e dourado. Tipografia de revista de moda. */
+/* Identidade Dra. Branding: preto, branco e ouro rosé da logo. */
 :root {
   --black: #000;
   --white: #fff;
-  --gold: #c9a45c;
-  --gold-light: #e6cf9c;
+  --gold: #dcab78;      /* ouro rosé amostrado da identidade visual */
+  --gold-light: #ecc9a0;
+  --gold-deep: #a8794a;  /* para texto dourado sobre branco, com contraste */
   --graphite: #1c1c1c;
   --stone: #8a8a8a;
   --error: #e5484d;

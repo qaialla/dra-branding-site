@@ -16,6 +16,9 @@ export function initMotion() {
   document.documentElement.classList.add("has-motion");
 
   const lenis = initSmoothScroll();
+  // Imagens que carregam depois mudam a altura da página: recalcula os gatilhos.
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+  document.querySelectorAll("img[loading=lazy]").forEach((img) => img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
   initNavRoll();
   if (finePointer) {
     initCursor();
@@ -27,6 +30,7 @@ export function initMotion() {
     playIntro(loader, lenis);
     initMarquees();
     initManifesto();
+    initFounder();
     initServices();
     initMethodStack();
     initProject();
@@ -67,23 +71,32 @@ function playIntro(loader, lenis) {
   const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => lenis?.start() });
 
   if (loader) {
+    // O monograma se desenha traço a traço enquanto o contador sobe.
+    const strokes = loader.querySelectorAll("[data-loader-mono] path:not(.mono-star)");
+    strokes.forEach((path) => {
+      const length = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+    });
+    tl.to(strokes, { strokeDashoffset: 0, duration: 1.5, stagger: 0.08, ease: "power2.inOut" }, 0)
+      .from(loader.querySelector(".mono-star"), { scale: 0, rotate: -180, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)" }, 1.1);
     tl.to(count, {
       value: 100,
-      duration: 1.6,
+      duration: 1.9,
       ease: "power2.inOut",
       onUpdate: () => { counter.textContent = Math.round(count.value); },
-    })
+    }, 0)
       .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" })
       .add(() => loader.remove());
   }
 
   tl.from(title.chars, { yPercent: 110, rotate: 6, duration: 1.3, stagger: 0.035 }, loader ? "-=0.55" : 0)
-    .from("[data-seal]", { scale: 0.6, opacity: 0, rotate: -90, duration: 1.8 }, "<")
+    .from("[data-seal]", { scale: 0.6, opacity: 0, duration: 1.8 }, "<")
     .from("[data-hero-fade]", { y: 30, opacity: 0, duration: 1, stagger: 0.12 }, "-=1")
     .from("[data-header]", { yPercent: -100, opacity: 0, duration: 1 }, "<");
 
   // O selo gira sozinho e acelera conforme a rolagem.
-  const spin = gsap.to("[data-seal]", { rotate: "+=360", duration: 40, ease: "none", repeat: -1 });
+  // Só o anel de texto gira; o monograma DB fica sempre em pé.
+  const spin = gsap.to("[data-seal-ring]", { rotation: "+=360", svgOrigin: "200 200", duration: 40, ease: "none", repeat: -1 });
   ScrollTrigger.create({
     onUpdate: (self) => {
       gsap.to(spin, { timeScale: 1 + Math.abs(self.getVelocity()) / 300, duration: 0.3, overwrite: true });
@@ -131,6 +144,28 @@ function initManifesto() {
     stagger: 0.1,
     ease: "none",
     scrollTrigger: { trigger: "[data-manifesto]", start: "top 75%", end: "bottom 40%", scrub: true },
+  });
+}
+
+// ---------- A fundadora: retrato revelado de baixo para cima, com parallax ----------
+function initFounder() {
+  gsap.fromTo("[data-founder-portrait]", { clipPath: "inset(100% 0% 0% 0%)" }, {
+    clipPath: "inset(0% 0% 0% 0%)",
+    duration: 1.6,
+    ease: "expo.inOut",
+    scrollTrigger: { trigger: "[data-founder]", start: "top 70%" },
+  });
+  gsap.fromTo("[data-founder-img]", { scale: 1.25 }, {
+    scale: 1,
+    ease: "none",
+    scrollTrigger: { trigger: "[data-founder]", start: "top bottom", end: "bottom top", scrub: true },
+  });
+  const lead = new SplitText("[data-founder-lead]", { type: "words" });
+  gsap.fromTo(lead.words, { opacity: 0.12 }, {
+    opacity: 1,
+    stagger: 0.1,
+    ease: "none",
+    scrollTrigger: { trigger: "[data-founder-lead]", start: "top 80%", end: "bottom 45%", scrub: true },
   });
 }
 

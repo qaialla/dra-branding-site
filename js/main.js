@@ -1,8 +1,14 @@
-import { API_URL } from "./config.js";
-import { validateLead } from "./validation.js";
-import { initMotion } from "./motion.js";
+import { API_URL } from "./config.js?v=3";
+import { validateLead } from "./validation.js?v=3";
+import { initMotion } from "./motion.js?v=3";
 
 initMotion();
+
+// Cabeçalho ganha fundo depois que a página rola.
+const header = document.querySelector("[data-header]");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 60);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 // Menu mobile acessível: aria-expanded, Esc fecha, clique no link fecha.
 const menuButton = document.querySelector("[data-menu-button]");

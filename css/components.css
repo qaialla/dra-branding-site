@@ -11,8 +11,9 @@
   /* Trava de segurança: se o script falhar, a abertura some sozinha. */
   animation: loader-failsafe 0s 5s forwards;
 }
+.loader__mono { position: absolute; top: 50%; left: 50%; width: min(38vw, 15rem); translate: -50% -55%; color: var(--gold); }
 .loader__inner { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
-.loader__brand { font-family: var(--font-display); font-size: var(--step-1); font-style: italic; color: var(--gold); }
+.loader__brand { width: clamp(9rem, 7rem + 8vw, 15rem); height: auto; }
 .loader__count { font-family: var(--font-display); font-size: var(--step-hero); line-height: 0.8; font-variant-numeric: tabular-nums; }
 @keyframes loader-failsafe { to { visibility: hidden; opacity: 0; } }
 
@@ -56,12 +57,13 @@
   height: var(--header-h);
   padding-inline: var(--gutter);
   color: var(--white);
-  mix-blend-mode: difference; /* fica legível sobre seções pretas e brancas */
+  transition: background 0.5s var(--ease-out), height 0.5s var(--ease-out);
 }
+/* Ao rolar, o cabeçalho ganha fundo preto translúcido: legível sobre seções brancas e pretas. */
+.header.is-scrolled { height: 4rem; background: rgb(0 0 0 / 0.82); backdrop-filter: blur(12px); }
 .brand { display: flex; align-items: center; gap: 0.75rem; }
-.brand__seal { width: 2.5rem; }
-.brand__seal text { font-family: var(--font-display); font-size: 15px; fill: currentColor; }
-.brand__name { font-family: var(--font-display); font-size: 1.25rem; }
+.brand__mono { width: 2.6rem; height: 2.4rem; color: var(--gold); }
+.brand__wordmark { width: 8.5rem; height: auto; }
 
 .nav__list { display: flex; gap: clamp(1.25rem, 3vw, 3rem); }
 .nav__list a { position: relative; display: inline-block; overflow: hidden; }
@@ -73,7 +75,6 @@
 .menu-button { display: none; }
 
 @media (max-width: 47.99rem) {
-  .header { mix-blend-mode: normal; }
   .menu-button {
     display: block;
     position: relative;
@@ -117,7 +118,7 @@
   opacity: 0.9;
 }
 .hero__seal-text { font-family: var(--font-body); font-size: 17px; letter-spacing: 0.32em; fill: currentColor; }
-.hero__seal-mono { font-family: var(--font-display); font-size: 96px; font-style: italic; fill: currentColor; }
+
 
 .hero__title {
   position: relative;
@@ -352,3 +353,49 @@
 
 /* Palavras do manifesto e letras divididas pelo SplitText */
 .split-line { overflow: hidden; }
+
+/* ================= Monograma DB (símbolo reutilizado) ================= */
+#mono-db path, .loader__mono path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#mono-db .mono-arc, .loader__mono .mono-arc { stroke-width: 0.9; }
+#mono-db .mono-star, .loader__mono .mono-star { fill: currentColor; stroke: none; }
+.hero__seal-mono { color: var(--gold); }
+
+/* ================= A fundadora ================= */
+.founder {
+  display: grid;
+  gap: var(--space-l);
+  padding: var(--space-xl) var(--gutter);
+  background: var(--white);
+  color: var(--black);
+}
+.founder__portrait { overflow: hidden; align-self: start; }
+.founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.founder__text { display: grid; gap: var(--space-m); align-content: start; }
+.founder__text > p { max-width: 52ch; color: #333; }
+.founder__lead { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.015em; color: var(--black) !important; }
+.founder__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-m);
+  padding-block: var(--space-m);
+  border-block: 1px solid var(--black);
+}
+.founder__facts dt { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-2); font-style: italic; color: var(--gold-deep); line-height: 1; }
+.founder__facts dd { margin: 0.35rem 0 0; font-size: var(--step--1); color: #555; }
+.founder__book cite { font-family: var(--font-display); font-style: italic; font-size: 1.15em; color: var(--black); }
+.founder__signature { font-family: var(--font-display); font-style: italic; font-size: var(--step-3); color: var(--gold-deep); line-height: 1; }
+
+@media (min-width: 64rem) {
+  .founder { grid-template-columns: 5fr 6fr; gap: var(--space-xl); align-items: start; }
+  .founder__portrait { position: sticky; top: calc(var(--header-h) + 1rem); }
+}
+
+@media (max-width: 47.99rem) {
+  .hero__seal { top: 34%; right: -22vw; width: 78vw; opacity: 0.35; }
+}
