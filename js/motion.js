@@ -90,13 +90,12 @@ function playIntro(loader, lenis) {
   }
 
   tl.from(title.chars, { yPercent: 110, rotate: 6, duration: 1.3, stagger: 0.035 }, loader ? "-=0.55" : 0)
-    .from("[data-seal]", { scale: 0.6, opacity: 0, duration: 1.8 }, "<")
     .from("[data-hero-fade]", { y: 30, opacity: 0, duration: 1, stagger: 0.12 }, "-=1")
     .from("[data-header]", { yPercent: -100, opacity: 0, duration: 1 }, "<");
 
   // O selo gira sozinho e acelera conforme a rolagem.
-  // Só o anel de texto gira; o monograma DB fica sempre em pé.
-  const spin = gsap.to("[data-seal-ring]", { rotation: "+=360", svgOrigin: "200 200", duration: 40, ease: "none", repeat: -1 });
+  // O anel de texto em volta do botão gira sozinho e acelera com a rolagem.
+  const spin = gsap.to("[data-seal-ring]", { rotation: "+=360", transformOrigin: "50% 50%", duration: 18, ease: "none", repeat: -1 });
   ScrollTrigger.create({
     onUpdate: (self) => {
       gsap.to(spin, { timeScale: 1 + Math.abs(self.getVelocity()) / 300, duration: 0.3, overwrite: true });
@@ -175,7 +174,7 @@ function initServices() {
   mm.add("(min-width: 64rem)", () => {
     const track = document.querySelector("[data-services-track]");
     const distance = () => track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track.parentElement).paddingLeft) * 2;
-    const tween = gsap.to(track, {
+    gsap.to(track, {
       x: () => -distance(),
       ease: "none",
       scrollTrigger: {
@@ -186,14 +185,6 @@ function initServices() {
         scrub: 1,
         invalidateOnRefresh: true,
       },
-    });
-    // As letras gigantes deslizam em velocidade diferente: profundidade.
-    gsap.utils.toArray(".service__glyph").forEach((glyph) => {
-      gsap.fromTo(glyph, { xPercent: 30 }, {
-        xPercent: -30,
-        ease: "none",
-        scrollTrigger: { trigger: glyph.parentElement, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-      });
     });
   });
 }

@@ -104,31 +104,21 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
-  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-m);
+  align-content: center;
+  gap: var(--space-m);
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-l);
   overflow: hidden;
 }
-.hero__seal {
-  position: absolute;
-  top: 50%;
-  right: -6vw;
-  width: min(62vw, 46rem);
-  translate: 0 -50%;
-  color: var(--gold);
-  opacity: 0.9;
-}
-.hero__seal-text { font-family: var(--font-body); font-size: 17px; letter-spacing: 0.32em; fill: currentColor; }
 
 
 .hero__title {
   position: relative;
-  align-self: center;
+  max-width: 12ch;
   font-size: var(--step-hero);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 .hero__line { display: block; }
-.hero__line--indent { padding-left: 0.9em; font-style: italic; }
 
 .hero__aside {
   position: relative;
@@ -137,58 +127,73 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
-  margin-top: var(--space-l);
 }
-.hero__lead { max-width: 30ch; font-size: var(--step-1); line-height: 1.35; color: rgb(255 255 255 / 0.75); }
+@media (min-width: 48rem) {
+  /* No desktop o botão fica à direita, na altura do título, equilibrando a composição. */
+  .orb { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; width: 11rem; }
+}
+.hero__lead { max-width: 34ch; font-size: var(--step-0); line-height: 1.55; color: rgb(255 255 255 / 0.75); }
 .hero__scroll { position: absolute; left: var(--gutter); bottom: var(--space-m); font-size: var(--step--1); color: var(--stone); }
 .hero__scroll span { display: inline-block; animation: nudge 2.4s var(--ease-out) infinite; }
 @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 @media (max-width: 47.99rem) { .hero__scroll { display: none; } }
 
-/* Botão circular magnético */
+/* Botão circular magnético com anel de texto girando em volta */
 .orb {
+  position: relative;
   display: grid;
   place-items: center;
-  width: clamp(8.5rem, 7rem + 6vw, 11rem);
+  width: 9.5rem;
+  aspect-ratio: 1;
+  color: var(--black);
+}
+.orb__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orb__ring text { font-family: var(--font-body); font-size: 10.5px; letter-spacing: 0.24em; fill: var(--gold); }
+.orb__core {
+  display: grid;
+  place-items: center;
+  gap: 0.2rem;
+  width: 68%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--gold);
-  color: var(--black);
+  font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.15;
   text-align: center;
-  line-height: 1.2;
-  transition: background 0.4s var(--ease-out);
+  transition: background 0.4s var(--ease-out), scale 0.4s var(--ease-out);
 }
-.orb__text { max-width: 8ch; }
-.orb:hover { background: var(--white); }
+.orb__mono { width: 1.6rem; height: 1.5rem; color: var(--black); }
+.orb__text { max-width: 9ch; }
+.orb:hover .orb__core { background: var(--white); scale: 1.06; }
 
 /* ================= Faixas de palavras ================= */
 .marquee {
   display: block;
   overflow: hidden;
-  padding-block: 1.4rem;
+  padding-block: 0.9rem;
   background: var(--white);
   color: var(--black);
   white-space: nowrap;
 }
 .marquee__track { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; will-change: transform; }
-.marquee__track span { font-family: var(--font-display); font-size: var(--step-2); font-style: italic; }
-.marquee__track i { font-style: normal; color: var(--gold); font-size: var(--step-1); }
+.marquee__track span { font-family: var(--font-display); font-size: var(--step-1); }
+.marquee__track i { font-style: normal; color: var(--gold); font-size: 0.8rem; }
 
-.marquee--cta { padding-block: 2rem; background: var(--gold); }
-.marquee--cta .marquee__track span { font-size: var(--step-3); font-style: normal; }
+.marquee--cta { padding-block: 1.4rem; background: var(--gold); }
+.marquee--cta .marquee__track span { font-size: var(--step-2); }
 .marquee--cta .marquee__track i { color: var(--black); }
 
 /* ================= Manifesto ================= */
 .manifesto { padding-block: var(--space-xl); }
 .manifesto__text {
-  max-width: 22ch;
+  max-width: 30ch;
   font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 1.05;
+  font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.6rem);
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.manifesto__sign { margin-top: var(--space-l); color: var(--gold); font-style: italic; font-family: var(--font-display); font-size: var(--step-1); }
+.manifesto__sign { margin-top: var(--space-m); color: var(--gold); font-size: var(--step--1); letter-spacing: 0.02em; }
 
 /* ================= Serviços (rolagem horizontal) ================= */
 .services { padding-block: var(--space-xl); overflow: hidden; }
@@ -201,31 +206,20 @@
   display: grid;
   align-content: end;
   gap: 0.75rem;
-  min-height: 24rem;
+  min-height: 15rem;
   padding: var(--space-m);
   border-top: 1px solid var(--black);
   overflow: hidden;
 }
-.service__glyph {
-  position: absolute;
-  top: -0.12em;
-  right: 0.05em;
-  font-family: var(--font-display);
-  font-size: clamp(10rem, 8rem + 12vw, 22rem);
-  font-style: italic;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gold);
-}
-.service h3 { position: relative; font-size: var(--step-2); max-width: 12ch; line-height: 1; }
-.service p { position: relative; max-width: 34ch; color: #444; }
+.service h3 { font-size: var(--step-2); max-width: 14ch; line-height: 1.05; }
+.service p { max-width: 34ch; color: #555; font-size: var(--step--1); line-height: 1.6; }
 
 @media (min-width: 64rem) {
   .services__track { grid-template-columns: repeat(3, 1fr); }
   /* Faixa horizontal só quando a animação está ativa; sem ela, grade normal e nada fica cortado. */
   .has-motion .services { padding-bottom: 0; }
   .has-motion .services__track { display: flex; width: max-content; gap: 0; }
-  .has-motion .service { width: min(38rem, 42vw); min-height: min(70svh, 44rem); border-top: 0; border-left: 1px solid var(--black); }
+  .has-motion .service { width: min(30rem, 34vw); min-height: min(56svh, 30rem); border-top: 0; border-left: 1px solid var(--black); }
 }
 
 /* ================= Método (cartas empilhadas) ================= */
@@ -239,16 +233,16 @@
   grid-template-columns: auto 1fr;
   gap: var(--space-m);
   align-items: start;
-  min-height: 22rem;
-  padding: var(--space-l);
+  min-height: 15rem;
+  padding: var(--space-l) var(--space-m);
   background: var(--white);
   color: var(--black);
   transform-origin: center top;
 }
-.method__card:nth-child(even) { background: var(--gold); }
-.method__num { font-family: var(--font-display); font-size: var(--step-hero); font-style: italic; line-height: 0.75; }
+.method__card:nth-child(even) { background: #f4efe7; }
+.method__num { font-family: var(--font-display); font-size: var(--step-3); line-height: 0.9; color: var(--gold-deep); }
 .method__card h3 { font-size: var(--step-2); margin-bottom: 0.75rem; }
-.method__card p { max-width: 40ch; font-size: var(--step-1); line-height: 1.4; }
+.method__card p { max-width: 44ch; line-height: 1.6; color: #444; }
 @media (max-width: 40rem) { .method__card { grid-template-columns: 1fr; } }
 
 /* ================= Projeto ================= */
@@ -258,7 +252,7 @@
   display: grid;
   place-content: center;
   gap: 1rem;
-  min-height: 80svh;
+  min-height: 64svh;
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 120%, rgb(201 164 92 / 0.35), transparent 60%),
@@ -332,9 +326,8 @@
 .footer { padding: var(--space-l) var(--gutter) var(--space-m); overflow: hidden; }
 .footer__wordmark {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 17.5vw, 22rem);
-  font-style: italic;
-  line-height: 0.85;
+  font-size: clamp(2.6rem, 9vw, 8rem);
+  line-height: 1;
   letter-spacing: -0.05em;
   color: var(--gold);
   white-space: nowrap;
@@ -364,7 +357,6 @@
 }
 #mono-db .mono-arc, .loader__mono .mono-arc { stroke-width: 0.9; }
 #mono-db .mono-star, .loader__mono .mono-star { fill: currentColor; stroke: none; }
-.hero__seal-mono { color: var(--gold); }
 
 /* ================= A fundadora ================= */
 .founder {
@@ -378,7 +370,7 @@
 .founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .founder__text { display: grid; gap: var(--space-m); align-content: start; }
 .founder__text > p { max-width: 52ch; color: #333; }
-.founder__lead { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.015em; color: var(--black) !important; }
+.founder__lead { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.35; letter-spacing: -0.015em; color: var(--black) !important; }
 .founder__facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
@@ -386,10 +378,10 @@
   padding-block: var(--space-m);
   border-block: 1px solid var(--black);
 }
-.founder__facts dt { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-2); font-style: italic; color: var(--gold-deep); line-height: 1; }
+.founder__facts dt { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-2); color: var(--gold-deep); line-height: 1; }
 .founder__facts dd { margin: 0.35rem 0 0; font-size: var(--step--1); color: #555; }
 .founder__book cite { font-family: var(--font-display); font-style: italic; font-size: 1.15em; color: var(--black); }
-.founder__signature { font-family: var(--font-display); font-style: italic; font-size: var(--step-3); color: var(--gold-deep); line-height: 1; }
+.founder__signature { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--gold-deep); line-height: 1; }
 
 @media (min-width: 64rem) {
   .founder { grid-template-columns: 5fr 6fr; gap: var(--space-xl); align-items: start; }
@@ -397,5 +389,4 @@
 }
 
 @media (max-width: 47.99rem) {
-  .hero__seal { top: 34%; right: -22vw; width: 78vw; opacity: 0.35; }
-}
+  

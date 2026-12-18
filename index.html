@@ -21,13 +21,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/main.css?v=3">
+  <link rel="stylesheet" href="css/main.css?v=4">
 
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/SplitText.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=3"></script>
+  <script type="module" src="js/main.js?v=4"></script>
 
   <script type="application/ld+json">
   {
@@ -85,17 +85,6 @@
 
   <main id="conteudo">
     <section id="inicio" class="hero" data-hero>
-      <svg class="hero__seal" viewBox="0 0 400 400" aria-hidden="true" data-seal>
-        <defs>
-          <path id="seal-circle" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/>
-        </defs>
-        <g data-seal-ring>
-          <text class="hero__seal-text">
-            <textPath href="#seal-circle">gestão de marcas pessoais com alma ✦ Brasil ✦ Estados Unidos ✦ Portugal ✦</textPath>
-          </text>
-        </g>
-        <use href="#mono-db" x="120" y="125" width="160" height="150" class="hero__seal-mono"/>
-      </svg>
 
       <h1 class="hero__title" data-hero-title>
         <span class="hero__line">Marcas que</span>
@@ -106,7 +95,14 @@
       <div class="hero__aside">
         <p class="hero__lead" data-hero-fade>Estratégia, identidade visual e tecnologia para quem precisa transmitir valor antes de falar de preço.</p>
         <a class="orb" href="#contato" data-magnetic data-cursor-text="Vamos" data-hero-fade>
-          <span class="orb__text">Agendar diagnóstico</span>
+          <svg class="orb__ring" viewBox="0 0 200 200" aria-hidden="true" data-seal-ring>
+            <defs><path id="ring-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+            <text><textPath href="#ring-path">gestão de marcas com alma ✦ Brasil ✦ EUA ✦ Portugal ✦</textPath></text>
+          </svg>
+          <span class="orb__core">
+            <svg class="orb__mono" aria-hidden="true"><use href="#mono-db"/></svg>
+            <span class="orb__text">Agendar diagnóstico</span>
+          </span>
         </a>
       </div>
 
@@ -154,32 +150,26 @@
 
       <div class="services__track" data-services-track>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">B</span>
           <h3>Branding e posicionamento</h3>
           <p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p>
         </article>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">Id</span>
           <h3>Identidade visual</h3>
           <p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p>
         </article>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">R</span>
           <h3>Redes sociais</h3>
           <p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p>
         </article>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">T</span>
           <h3>Tráfego pago</h3>
           <p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p>
         </article>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">S</span>
           <h3>Sites e landing pages</h3>
           <p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p>
         </article>
         <article class="service">
-          <span class="service__glyph" aria-hidden="true">IA</span>
           <h3>Automações com IA</h3>
           <p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p>
         </article>

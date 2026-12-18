@@ -50,7 +50,7 @@ Projeto full stack: front-end cinematográfico em HTML, CSS e JavaScript (GSAP +
 - **CSS em camadas.** Com `@layer`, a ordem de prioridade é declarada uma vez e os componentes não precisam de seletores cada vez mais específicos para sobrescrever estilos.
 - **Animação é aprimoramento, não requisito.** Todo estado inicial escondido é aplicado pelo JavaScript. Se as bibliotecas não carregarem, ou se a pessoa ativou "reduzir movimento" no sistema, a página aparece completa e estática, e a seção horizontal vira uma grade.
 - **Identidade visual aplicada.** Monograma DB redesenhado em SVG (traço fino, arco e estrela), que se desenha na abertura com `stroke-dashoffset`; ouro rosé amostrado da logo; seção "A mente por trás" com retrato em WebP e JPEG.
-- **Cache controlado.** Arquivos versionados (`?v=3`) para que visitantes nunca vejam CSS de uma versão misturado com HTML de outra.
+- **Cache controlado.** Arquivos versionados (`?v=4`) para que visitantes nunca vejam CSS de uma versão misturado com HTML de outra.
 - **Paleta preto, branco e dourado.** Seções brancas e pretas se alternam; o cabeçalho usa `mix-blend-mode: difference` para continuar legível sobre as duas.
 - **SEO como teste.** `tools/seo_audit.py` verifica título, descrição, `lang`, `h1` único, `alt` em imagens e `rel="noopener"`. No CI, um problema de SEO barra o deploy como qualquer bug.
 
