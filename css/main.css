@@ -1,9 +1,9 @@
 /* Ordem das camadas: quem vem depois vence, sem guerra de especificidade. */
 @layer tokens, reset, base, layout, components, utilities;
 
-@import url("tokens.css?v=5") layer(tokens);
-@import url("reset.css?v=5") layer(reset);
-@import url("base.css?v=5") layer(base);
-@import url("layout.css?v=5") layer(layout);
-@import url("components.css?v=5") layer(components);
-@import url("utilities.css?v=5") layer(utilities);
+@import url("tokens.css?v=6") layer(tokens);
+@import url("reset.css?v=6") layer(reset);
+@import url("base.css?v=6") layer(base);
+@import url("layout.css?v=6") layer(layout);
+@import url("components.css?v=6") layer(components);
+@import url("utilities.css?v=6") layer(utilities);

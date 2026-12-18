@@ -1,6 +1,6 @@
-import { API_URL } from "./config.js?v=5";
-import { validateLead } from "./validation.js?v=5";
-import { initMotion } from "./motion.js?v=5";
+import { API_URL } from "./config.js?v=6";
+import { validateLead } from "./validation.js?v=6";
+import { initMotion } from "./motion.js?v=6";
 
 initMotion();
 
@@ -22,6 +22,20 @@ const setMenu = (open) => {
 menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// "Quero este": já deixa o serviço escolhido no formulário.
+document.querySelectorAll("[data-service]").forEach((a) => a.addEventListener("click", () => {
+  document.querySelector("#servico").value = a.dataset.service;
+}));
+
+// CTA fixo no celular: visível entre o fim do hero e o início do contato.
+const stickyCta = document.querySelector("[data-sticky-cta]");
+const seen = new Map();
+const ctaObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+  stickyCta.classList.toggle("is-visible", seen.has("inicio") && !seen.get("inicio") && !seen.get("contato"));
+});
+["#inicio", "#contato"].forEach((id) => ctaObserver.observe(document.querySelector(id)));
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 

@@ -23,6 +23,8 @@
 .nav__list a span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--gold); }
 @media (hover: hover) and (pointer: fine) { .nav__list a:hover span { translate: 0 -100%; } }
 
+.nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); }
+.button--small { padding: 0.7rem 1.4rem; font-size: 0.85rem; }
 .menu-button { display: none; }
 @media (max-width: 47.99rem) {
   .menu-button { display: block; position: relative; z-index: 2; padding: 0.5rem 0; background: none; border: 0; color: inherit; font-weight: 500; cursor: pointer; }
@@ -37,6 +39,7 @@
     transition: clip-path 400ms var(--ease-in-out);
   }
   .nav.is-open { clip-path: inset(0 0 0 0); }
+  .nav { display: grid; align-content: center; justify-items: start; gap: var(--space-l); }
   .nav__list { flex-direction: column; gap: 0.5rem; font-family: var(--font-display); font-size: var(--step-3); letter-spacing: -0.02em; }
 }
 
@@ -167,7 +170,7 @@
 /* ================= A fundadora ================= */
 .founder { display: grid; gap: var(--space-l); }
 .founder__portrait { overflow: hidden; align-self: start; }
-.founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.founder__portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; }
 .founder__text { display: grid; gap: var(--space-m); align-content: start; }
 .founder__text .label { margin-bottom: 0; }
 .founder__text > p { max-width: 52ch; color: #3a3a3a; line-height: 1.7; }
@@ -182,33 +185,50 @@
   .founder__portrait { position: sticky; top: calc(var(--header-h) + 1rem); }
 }
 
-/* ================= Serviços: índice editorial ================= */
-.services__intro { display: grid; max-width: 44rem; margin-bottom: var(--space-l); }
-.services__intro .display { margin-bottom: var(--space-s); }
-.services__intro p:last-child { color: #555; font-size: var(--step-1); }
+/* ================= Serviços: introdução fixa + índice com entregas e CTA ================= */
+.services { display: grid; gap: var(--space-l); }
+.services__intro { display: grid; gap: var(--space-s); align-content: start; max-width: 34rem; }
+.services__intro .label { margin-bottom: 0; }
+.services__intro > p:not(.label) { color: #555; font-size: var(--step-1); line-height: 1.45; }
+.services__start { display: grid; gap: var(--space-s); margin-top: var(--space-s); padding: var(--space-m); background: var(--black); color: var(--white); }
+.services__start p { color: var(--ink-soft); line-height: 1.55; }
+.services__start strong { display: block; margin-bottom: 0.25rem; font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); color: var(--white); }
+@media (min-width: 64rem) {
+  .services { grid-template-columns: 1fr 1.7fr; column-gap: var(--space-xl); align-items: start; }
+  .services__intro { position: sticky; top: calc(var(--header-h) + var(--space-m)); }
+}
+
 .services__list { border-top: 1px solid var(--black); }
 .service {
   position: relative;
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: 0.5rem var(--space-m);
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem var(--space-m);
   padding: var(--space-m) 0;
   border-bottom: 1px solid var(--line-light);
   isolation: isolate;
 }
-.service__num { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--gold-deep); padding-top: 0.6em; }
+.service__num { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--gold-deep); padding-top: 0.7em; }
+.service__body { display: grid; gap: 0.75rem; }
 .service h3 { font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; transition: translate 300ms var(--ease-out); }
-.service p { grid-column: 2; max-width: 40ch; color: #555; line-height: 1.6; }
-@media (min-width: 64rem) {
-  .service { grid-template-columns: 4rem 1.4fr 1fr; align-items: baseline; padding: 2.2rem 0; }
-  .service p { grid-column: 3; }
+.service p { max-width: 46ch; color: #555; line-height: 1.6; }
+.service__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.service__tags li { padding: 0.35rem 0.8rem; border: 1px solid var(--line-light); border-radius: 999px; font-size: 0.78rem; color: #444; transition: border-color 200ms ease, color 200ms ease; }
+.service__cta { grid-column: 2; justify-self: start; font-weight: 600; font-size: 0.9rem; color: var(--gold-deep); border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 200ms ease; }
+.service__cta span { display: inline-block; transition: translate 200ms var(--ease-out); }
+/* O link cobre a linha inteira: a área de clique é o serviço todo. */
+.service__cta::after { content: ""; position: absolute; inset: 0; }
+.service__cta:active { transform: scale(0.97); }
+@media (min-width: 48rem) {
+  .service { grid-template-columns: 3rem 1fr auto; align-items: start; }
+  .service__cta { grid-column: 3; padding-top: 0.6em; }
 }
-/* Hover: o preto sobe de baixo como uma tinta, sem animar cor de fundo. */
+/* Hover: o preto sobe de baixo como uma tinta. */
 @media (hover: hover) and (pointer: fine) {
   .service::before {
     content: "";
     position: absolute;
-    inset: 0 calc(var(--gutter) * -1);
+    inset: 0 calc(var(--space-m) * -1);
     z-index: -1;
     background: var(--black);
     clip-path: inset(100% 0 0 0);
@@ -218,8 +238,10 @@
   .service:hover { color: var(--white); }
   .service:hover::before { clip-path: inset(0 0 0 0); }
   .service:hover p { color: var(--ink-soft); }
-  .service:hover .service__num { color: var(--gold); }
-  .service:hover h3 { translate: 0.75rem 0; }
+  .service:hover .service__num, .service:hover .service__cta { color: var(--gold); }
+  .service:hover .service__tags li { border-color: var(--line-dark); color: var(--ink-soft); }
+  .service:hover h3 { translate: 0.5rem 0; }
+  .service:hover .service__cta span { translate: 0.3rem 0; }
 }
 
 /* ================= Método ================= */
@@ -230,6 +252,39 @@
 .method__num { display: block; margin-bottom: var(--space-m); font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--gold); }
 .method__step h3 { font-size: var(--step-2); margin-bottom: 0.75rem; }
 .method__step p { max-width: 32ch; line-height: 1.65; color: var(--ink-soft); }
+
+.method__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-m); margin-top: var(--space-l); padding-top: var(--space-m); border-top: 1px solid var(--line-dark); }
+.method__cta p { font-family: var(--font-display); font-size: var(--step-2); }
+
+.marquee--cta { display: block; background: var(--gold); color: var(--black); border: 0; padding-block: 1.6rem; }
+.marquee--cta .marquee__track span { font-size: var(--step-3); }
+.marquee--cta em, .marquee--cta .marquee__track i { color: var(--black); }
+
+.manifesto__cta { margin-top: var(--space-m); }
+
+/* CTA fixo no celular: aparece depois do hero e some quando o contato chega. */
+.sticky-cta { display: none; }
+@media (max-width: 47.99rem) {
+  .sticky-cta {
+    position: fixed;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 70;
+    display: block;
+    padding: 1rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+    transform: translateY(150%);
+    transition: transform 300ms var(--ease-out);
+  }
+  .sticky-cta.is-visible { transform: translateY(0); }
+  .sticky-cta:active { transform: scale(0.97); }
+}
 
 /* ================= Contato ================= */
 .contact { display: grid; gap: var(--space-l); }

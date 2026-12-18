@@ -67,17 +67,14 @@ function playIntro(hero) {
     .from("[data-hero-fade]", { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.55)
     .from("[data-hero-portrait] figcaption, .orb", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 0.9);
 
-  // Parallax leve: a foto desce mais devagar que a página.
-  gsap.to("[data-hero-img]", {
-    yPercent: 8,
-    ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-  });
 }
 
 // ---------- Faixa infinita que segue a direção da rolagem ----------
 function initMarquee() {
-  const marquee = document.querySelector("[data-marquee]");
+  document.querySelectorAll("[data-marquee]").forEach(initOneMarquee);
+}
+
+function initOneMarquee(marquee) {
   const track = marquee.querySelector("[data-marquee-track]");
   track.innerHTML += track.innerHTML;
   const loop = gsap.to(track, { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
@@ -106,11 +103,6 @@ function initFounder() {
     duration: 1.4,
     ease: EASE_IN_OUT,
     scrollTrigger: { trigger: "[data-founder]", start: "top 70%" },
-  });
-  gsap.fromTo("[data-founder-img]", { scale: 1.15 }, {
-    scale: 1,
-    ease: "none",
-    scrollTrigger: { trigger: "[data-founder]", start: "top bottom", end: "bottom top", scrub: true },
   });
   const lead = new SplitText("[data-founder-lead]", { type: "words" });
   gsap.fromTo(lead.words, { opacity: 0.14 }, {

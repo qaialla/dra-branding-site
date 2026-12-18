@@ -22,13 +22,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/img/qaialla-hero.webp" type="image/webp">
-  <link rel="stylesheet" href="css/main.css?v=5">
+  <link rel="stylesheet" href="css/main.css?v=6">
 
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/SplitText.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 
   <script type="application/ld+json">
   {
@@ -70,6 +70,7 @@
         <li><a href="#metodo">Método</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
+      <a class="button button--gold button--small" href="#contato">Agendar diagnóstico</a>
     </nav>
   </header>
 
@@ -115,6 +116,7 @@
       <p class="label">(01) Manifesto</p>
       <p class="manifesto__text" data-manifesto>Toda marca tem uma história. Poucas sabem contá-la. Nós diagnosticamos o que torna você único, traduzimos isso em identidade e colocamos essa identidade para trabalhar em cada post, campanha e conversa de venda.</p>
       <p class="manifesto__sign">Qaialla Pereira, fundadora</p>
+      <a class="link manifesto__cta" href="#contato">Quero uma marca assim</a>
     </section>
 
     <section id="fundadora" class="founder" aria-labelledby="fundadora-titulo" data-founder>
@@ -137,6 +139,7 @@
         </dl>
         <p class="founder__book">Autora de <cite>Você é uma marca e o mundo precisa conhecer você!</cite></p>
         <p class="founder__signature" aria-hidden="true">Qaialla Pereira</p>
+        <a class="button" href="#contato">Agendar diagnóstico com a Qaialla</a>
       </div>
     </section>
 
@@ -145,15 +148,67 @@
         <p class="label">(03) Serviços</p>
         <h2 id="servicos-titulo" class="display">O tratamento</h2>
         <p>Seis frentes que trabalham juntas. Você contrata uma, algumas ou a marca inteira.</p>
+        <div class="services__start">
+          <p><strong>Não sabe por onde começar?</strong> O diagnóstico mostra o que a sua marca precisa primeiro.</p>
+          <a class="button button--gold" href="#contato">Agendar diagnóstico</a>
+        </div>
       </div>
 
       <ol class="services__list" data-services>
-        <li class="service"><span class="service__num">01</span><h3>Branding e posicionamento</h3><p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p></li>
-        <li class="service"><span class="service__num">02</span><h3>Identidade visual</h3><p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p></li>
-        <li class="service"><span class="service__num">03</span><h3>Redes sociais</h3><p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p></li>
-        <li class="service"><span class="service__num">04</span><h3>Tráfego pago</h3><p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p></li>
-        <li class="service"><span class="service__num">05</span><h3>Sites e landing pages</h3><p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p></li>
-        <li class="service"><span class="service__num">06</span><h3>Automações com IA</h3><p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p></li>
+        <li class="service">
+          <span class="service__num">01</span>
+          <div class="service__body">
+            <h3>Branding e posicionamento</h3>
+            <p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>Diagnóstico de marca</li><li>Posicionamento</li><li>Promessa e mensagem</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="branding" aria-label="Quero branding e posicionamento">Quero este <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="service">
+          <span class="service__num">02</span>
+          <div class="service__body">
+            <h3>Identidade visual</h3>
+            <p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>Logo</li><li>Paleta e tipografia</li><li>Manual de marca</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="branding" aria-label="Quero identidade visual">Quero este <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="service">
+          <span class="service__num">03</span>
+          <div class="service__body">
+            <h3>Redes sociais</h3>
+            <p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>Planejamento editorial</li><li>Reels</li><li>Carrosséis</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="redes" aria-label="Quero redes sociais">Quero este <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="service">
+          <span class="service__num">04</span>
+          <div class="service__body">
+            <h3>Tráfego pago</h3>
+            <p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>Meta Ads</li><li>Google Ads</li><li>Relatório de métricas</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="trafego" aria-label="Quero tráfego pago">Quero este <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="service">
+          <span class="service__num">05</span>
+          <div class="service__body">
+            <h3>Sites e landing pages</h3>
+            <p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>Site institucional</li><li>Landing page</li><li>SEO técnico</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="site" aria-label="Quero sites e landing pages">Quero este <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="service">
+          <span class="service__num">06</span>
+          <div class="service__body">
+            <h3>Automações com IA</h3>
+            <p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p>
+            <ul class="service__tags" aria-label="Entregas"><li>CRM</li><li>Follow-up automático</li><li>Assistente de IA</li></ul>
+          </div>
+          <a class="service__cta" href="#contato" data-service="ia" aria-label="Quero automações com ia">Quero este <span aria-hidden="true">→</span></a>
+        </li>
       </ol>
     </section>
 
@@ -167,7 +222,18 @@
         <li class="method__step" data-method-step><span class="method__num">III</span><h3>Criação</h3><p>Identidade visual, site e primeiras peças. Cada escolha estética responde a uma decisão estratégica.</p></li>
         <li class="method__step" data-method-step><span class="method__num">IV</span><h3>Crescimento</h3><p>Gestão de redes, tráfego e automações, com relatórios mensais e ajustes a partir dos números.</p></li>
       </ol>
+      <div class="method__cta">
+        <p>O primeiro passo é uma conversa.</p>
+        <a class="button button--gold" href="#contato">Começar pelo diagnóstico</a>
+      </div>
     </section>
+
+    <a class="marquee marquee--cta" href="#contato" data-marquee>
+      <span class="visually-hidden">Ir para o contato</span>
+      <span class="marquee__track" data-marquee-track aria-hidden="true">
+        <span>Vamos construir a sua marca</span><i>✦</i><span><em>Agende seu diagnóstico</em></span><i>✦</i>
+      </span>
+    </a>
 
     <section id="contato" class="contact" aria-labelledby="contato-titulo" data-contact>
       <div class="contact__intro">
@@ -214,6 +280,8 @@
       </form>
     </section>
   </main>
+
+  <a class="sticky-cta" href="#contato" data-sticky-cta>Agendar diagnóstico</a>
 
   <footer class="footer">
     <p class="footer__wordmark" aria-hidden="true" data-footer-wordmark>Dra. Branding</p>
