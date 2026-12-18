@@ -34,7 +34,6 @@ export function initMotion() {
     initMethod();
     initContact();
     initHeadings();
-    initFooter();
   });
 }
 
@@ -165,15 +164,6 @@ function initHeadings() {
       ease: EASE_OUT,
       scrollTrigger: { trigger: heading, start: "top 85%" },
     });
-  });
-}
-
-function initFooter() {
-  gsap.from("[data-footer-wordmark]", {
-    yPercent: 40,
-    opacity: 0.2,
-    ease: "none",
-    scrollTrigger: { trigger: "[data-footer-wordmark]", start: "top bottom", end: "bottom bottom", scrub: true },
   });
 }
 

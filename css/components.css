@@ -320,7 +320,9 @@
 
 /* ================= Rodapé ================= */
 .footer { padding: var(--space-l) var(--gutter) var(--space-m); overflow: hidden; }
-.footer__wordmark { font-family: var(--font-display); font-size: clamp(3rem, 14.5vw, 15rem); line-height: 0.9; letter-spacing: -0.06em; color: var(--gold); white-space: nowrap; }
+.footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-m); }
+.brand--footer .brand__mono { width: 3.4rem; height: 3.2rem; }
+.brand--footer .brand__wordmark { width: 11rem; }
 .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s); margin-top: var(--space-m); padding-top: var(--space-m); border-top: 1px solid var(--line-dark); font-size: var(--step--1); color: var(--stone); }
 .footer__social { display: flex; gap: var(--space-m); }
 @media (hover: hover) and (pointer: fine) { .footer__social a:hover { color: var(--white); } }

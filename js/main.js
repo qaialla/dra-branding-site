@@ -1,6 +1,6 @@
-import { API_URL } from "./config.js?v=6";
-import { validateLead } from "./validation.js?v=6";
-import { initMotion } from "./motion.js?v=6";
+import { WHATSAPP } from "./config.js?v=7";
+import { validateLead } from "./validation.js?v=7";
+import { initMotion } from "./motion.js?v=7";
 
 initMotion();
 
@@ -67,21 +67,13 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const button = form.querySelector("button[type=submit]");
-  button.disabled = true;
-  setStatus("Enviando...");
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    form.reset();
-    setStatus("Mensagem enviada. Respondemos em até um dia útil.", "success");
-  } catch {
-    setStatus("A mensagem não foi enviada. Tente de novo ou fale conosco pelo Instagram.", "error");
-  } finally {
-    button.disabled = false;
-  }
+  // Leva o lead para o WhatsApp com a mensagem já escrita: funciona sem servidor.
+  const service = form.querySelector("#servico").selectedOptions[0].text;
+  const text = [
+    `Olá, Qaialla! Sou ${data.name.trim()} e quero ${service.toLowerCase()}.`,
+    data.message.trim() && `Sobre o projeto: ${data.message.trim()}`,
+    `E-mail: ${data.email.trim()}`,
+  ].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  setStatus("Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.", "success");
 });
