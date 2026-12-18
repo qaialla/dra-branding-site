@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drª Branding | Gestão de Marcas Pessoais com Alma</title>
   <meta name="description" content="Drª Branding é uma agência premium de branding, identidade visual, redes sociais, tráfego pago, sites e automações com IA para marcas pessoais no Brasil, EUA e Portugal.">
-  <meta name="theme-color" content="#0b1a33">
+  <meta name="theme-color" content="#081226">
   <link rel="canonical" href="https://drabranding.com/">
 
   <meta property="og:type" content="website">
@@ -14,11 +14,19 @@
   <meta property="og:url" content="https://drabranding.com/">
   <meta property="og:locale" content="pt_BR">
 
+  <!-- Marca o documento antes da pintura: a abertura só aparece quando há JavaScript. -->
+  <script>document.documentElement.classList.add("js");</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/main.css">
+
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/SplitText.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
   <script type="module" src="js/main.js"></script>
 
   <script type="application/ld+json">
@@ -40,161 +48,205 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header" data-header>
-    <div class="container site-header__inner">
-      <a class="brand" href="#inicio" aria-label="Drª Branding, página inicial">
-        <span class="brand__mark" aria-hidden="true">DB</span>
-        <span class="brand__name">Drª Branding <small>gestão de marcas</small></span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
-        <span class="visually-hidden">Abrir menu</span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
-
-      <nav id="menu" class="nav" aria-label="Principal" data-nav>
-        <ul class="nav__list">
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#portfolio">Portfólio</a></li>
-          <li><a class="btn btn--small" href="#contato">Fale conosco</a></li>
-        </ul>
-      </nav>
+  <div class="loader" aria-hidden="true" data-loader>
+    <div class="loader__inner">
+      <span class="loader__brand">Drª Branding</span>
+      <span class="loader__count" data-loader-count>0</span>
     </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true" data-cursor><span data-cursor-label></span></div>
+
+  <header class="header" data-header>
+    <a class="brand" href="#inicio" aria-label="Drª Branding, página inicial">
+      <svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="20" y="25" text-anchor="middle">DB</text>
+      </svg>
+      <span class="brand__name">Drª Branding</span>
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
+      <span class="menu-button__label" data-menu-label>Menu</span>
+    </button>
+
+    <nav id="menu" class="nav" aria-label="Principal" data-nav>
+      <ul class="nav__list">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero">
-      <div class="container hero__inner">
-        <p class="eyebrow">Gestão de marcas pessoais com alma</p>
-        <h1 class="hero__title">Sua marca precisa ser <em>lembrada</em>, não apenas vista.</h1>
-        <p class="hero__lead">Estratégia, identidade visual, conteúdo e tecnologia para profissionais e empresas que querem transmitir valor antes mesmo de apresentar o preço.</p>
-        <div class="hero__actions">
-          <a class="btn" href="#contato">Quero posicionar minha marca</a>
-          <a class="btn btn--ghost" href="#portfolio">Ver projetos</a>
-        </div>
-        <ul class="hero__stats" aria-label="Números da Drª Branding">
-          <li><strong data-count="12">12</strong><span>anos de marketing digital</span></li>
-          <li><strong data-count="20">20</strong><span>anos de visão comercial</span></li>
-          <li><strong data-count="3">3</strong><span>mercados: Brasil, EUA e Portugal</span></li>
-        </ul>
+    <section id="inicio" class="hero" data-hero>
+      <svg class="hero__seal" viewBox="0 0 400 400" aria-hidden="true" data-seal>
+        <defs>
+          <path id="seal-circle" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/>
+        </defs>
+        <text class="hero__seal-text">
+          <textPath href="#seal-circle">gestão de marcas pessoais com alma ✦ Brasil ✦ Estados Unidos ✦ Portugal ✦</textPath>
+        </text>
+        <text class="hero__seal-mono" x="200" y="232" text-anchor="middle">DB</text>
+      </svg>
+
+      <h1 class="hero__title" data-hero-title>
+        <span class="hero__line">Marcas que</span>
+        <span class="hero__line hero__line--indent">ninguém</span>
+        <span class="hero__line">esquece.</span>
+      </h1>
+
+      <div class="hero__aside">
+        <p class="hero__lead" data-hero-fade>Estratégia, identidade visual e tecnologia para quem precisa transmitir valor antes de falar de preço.</p>
+        <a class="orb" href="#contato" data-magnetic data-cursor-text="Vamos" data-hero-fade>
+          <span class="orb__text">Agendar diagnóstico</span>
+        </a>
       </div>
+
+      <p class="hero__scroll" data-hero-fade><span>Role para conhecer</span></p>
     </section>
 
-    <section id="servicos" class="section" aria-labelledby="servicos-titulo">
-      <div class="container">
-        <header class="section__header reveal">
-          <p class="eyebrow">O que fazemos</p>
-          <h2 id="servicos-titulo">Da estratégia à automação</h2>
-        </header>
-        <div class="cards">
-          <article class="card reveal">
-            <h3>Branding e posicionamento</h3>
-            <p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Identidade visual</h3>
-            <p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Gestão de redes</h3>
-            <p>Planejamento editorial, Reels, carrosséis e conteúdo de autoridade com intenção.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Tráfego pago</h3>
-            <p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura de métricas.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Sites e landing pages</h3>
-            <p>Páginas rápidas, acessíveis e otimizadas para SEO, feitas para converter.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Automações com IA</h3>
-            <p>CRMs, follow-up e sistemas de IA que colocam o marketing e as vendas para rodar.</p>
-          </article>
-        </div>
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee__track" data-marquee-track>
+        <span>Branding</span><i>✦</i><span>Identidade visual</span><i>✦</i><span>Redes sociais</span><i>✦</i><span>Tráfego pago</span><i>✦</i><span>Sites</span><i>✦</i><span>Automações com IA</span><i>✦</i>
       </div>
+    </div>
+
+    <section class="manifesto" aria-label="Manifesto">
+      <p class="manifesto__text" data-manifesto>Toda marca tem uma história. Poucas sabem contá-la. Nós diagnosticamos o que torna você único, traduzimos isso em identidade e colocamos essa identidade para trabalhar em cada post, campanha e conversa de venda.</p>
+      <p class="manifesto__sign">Qaialla Pereira, fundadora</p>
     </section>
 
-    <section id="metodo" class="section section--dark" aria-labelledby="metodo-titulo">
-      <div class="container">
-        <header class="section__header reveal">
-          <p class="eyebrow">Método</p>
-          <h2 id="metodo-titulo">Quatro etapas, nenhum atalho</h2>
-        </header>
-        <ol class="steps">
-          <li class="step reveal"><h3>Diagnóstico</h3><p>Entendemos a história, o público e o mercado.</p></li>
-          <li class="step reveal"><h3>Estratégia</h3><p>Definimos posicionamento, mensagem e pilares.</p></li>
-          <li class="step reveal"><h3>Criação</h3><p>Identidade visual e conteúdo com personalidade.</p></li>
-          <li class="step reveal"><h3>Crescimento</h3><p>Gestão, tráfego e automações com métricas.</p></li>
-        </ol>
+    <section id="servicos" class="services" aria-labelledby="servicos-titulo" data-services>
+      <div class="services__intro">
+        <h2 id="servicos-titulo" class="display">O tratamento</h2>
+        <p>Seis frentes que trabalham juntas. Você contrata uma, algumas ou a marca inteira.</p>
       </div>
-    </section>
 
-    <section id="portfolio" class="section" aria-labelledby="portfolio-titulo">
-      <div class="container">
-        <header class="section__header reveal">
-          <p class="eyebrow">Portfólio</p>
-          <h2 id="portfolio-titulo">Marcas que construímos</h2>
-        </header>
-        <article class="case reveal">
-          <div class="case__visual" aria-hidden="true"><span>AMBITION</span></div>
-          <div class="case__body">
-            <p class="case__tag">Moda masculina</p>
-            <h3>Ambition — “Vista sua ambição”</h3>
-            <p>Identidade visual completa, kit de marca e estratégia de Instagram para o pré-lançamento da marca.</p>
-            <a class="link-arrow" href="https://www.instagram.com/drabranding.usa/" target="_blank" rel="noopener">Ver no Instagram</a>
-          </div>
+      <div class="services__track" data-services-track>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">B</span>
+          <h3>Branding e posicionamento</h3>
+          <p>Diagnóstico, propósito, promessa e diferenciação. A estratégia vem antes da estética.</p>
+        </article>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">Id</span>
+          <h3>Identidade visual</h3>
+          <p>Logo, paleta, tipografia e manual de marca com aplicações reais e arquivos vetoriais.</p>
+        </article>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">R</span>
+          <h3>Redes sociais</h3>
+          <p>Planejamento editorial, Reels e carrosséis com intenção. Conteúdo que constrói autoridade.</p>
+        </article>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">T</span>
+          <h3>Tráfego pago</h3>
+          <p>Campanhas em Meta e Google com metas claras, testes de criativos e leitura honesta de métricas.</p>
+        </article>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">S</span>
+          <h3>Sites e landing pages</h3>
+          <p>Páginas rápidas, acessíveis e pensadas para converter visita em conversa.</p>
+        </article>
+        <article class="service">
+          <span class="service__glyph" aria-hidden="true">IA</span>
+          <h3>Automações com IA</h3>
+          <p>CRMs, follow-up e assistentes de IA que colocam marketing e vendas para rodar sozinhos.</p>
         </article>
       </div>
     </section>
 
-    <section id="contato" class="section section--dark" aria-labelledby="contato-titulo">
-      <div class="container contact">
-        <header class="section__header reveal">
-          <p class="eyebrow">Contato</p>
-          <h2 id="contato-titulo">Vamos conversar sobre a sua marca</h2>
-          <p>Conte um pouco do seu projeto. Respondemos em até um dia útil.</p>
-        </header>
+    <section id="metodo" class="method" aria-labelledby="metodo-titulo">
+      <h2 id="metodo-titulo" class="display method__title">Do diagnóstico ao crescimento</h2>
+      <ol class="method__stack">
+        <li class="method__card" data-stack-card>
+          <span class="method__num">1</span>
+          <div><h3>Diagnóstico</h3><p>Entrevista, análise de mercado e leitura da sua presença atual. Saímos com o que precisa mudar e por quê.</p></div>
+        </li>
+        <li class="method__card" data-stack-card>
+          <span class="method__num">2</span>
+          <div><h3>Estratégia</h3><p>Posicionamento, público, mensagem e pilares de conteúdo, num documento que guia todas as decisões.</p></div>
+        </li>
+        <li class="method__card" data-stack-card>
+          <span class="method__num">3</span>
+          <div><h3>Criação</h3><p>Identidade visual, site e primeiras peças. Cada escolha estética responde a uma decisão estratégica.</p></div>
+        </li>
+        <li class="method__card" data-stack-card>
+          <span class="method__num">4</span>
+          <div><h3>Crescimento</h3><p>Gestão de redes, tráfego e automações, com relatórios mensais e ajustes a partir dos números.</p></div>
+        </li>
+      </ol>
+    </section>
 
-        <form class="form reveal" data-lead-form novalidate>
-          <div class="form__field">
-            <label for="nome">Nome</label>
-            <input id="nome" name="name" type="text" autocomplete="name" required minlength="2">
-            <p class="form__error" aria-live="polite"></p>
-          </div>
-          <div class="form__field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <p class="form__error" aria-live="polite"></p>
-          </div>
-          <div class="form__field">
-            <label for="servico">Serviço de interesse</label>
-            <select id="servico" name="service" required>
-              <option value="">Selecione</option>
-              <option value="branding">Branding e identidade visual</option>
-              <option value="redes">Gestão de redes</option>
-              <option value="trafego">Tráfego pago</option>
-              <option value="site">Site ou landing page</option>
-              <option value="ia">Automações com IA</option>
-            </select>
-            <p class="form__error" aria-live="polite"></p>
-          </div>
-          <div class="form__field form__field--full">
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="message" rows="4" maxlength="1000"></textarea>
-          </div>
-          <button class="btn form__submit" type="submit">Enviar mensagem</button>
-          <p class="form__status" role="status" data-form-status></p>
-        </form>
+    <section id="projetos" class="project" aria-labelledby="projetos-titulo" data-project>
+      <h2 id="projetos-titulo" class="visually-hidden">Projetos</h2>
+      <div class="project__frame" data-project-frame>
+        <div class="project__visual" data-project-visual>
+          <span class="project__wordmark">AMBITION</span>
+          <span class="project__slogan">Vista sua ambição</span>
+        </div>
       </div>
+      <div class="project__info">
+        <h3>Ambition, moda masculina</h3>
+        <p>Identidade visual completa, kit de marca e estratégia de Instagram para o pré-lançamento.</p>
+        <a class="link" href="https://www.instagram.com/drabranding.usa/" target="_blank" rel="noopener" data-cursor-text="Abrir">Ver no Instagram</a>
+      </div>
+    </section>
+
+    <a class="marquee marquee--cta" href="#contato" data-marquee data-marquee-reverse data-cursor-text="Vamos">
+      <span class="visually-hidden">Ir para o contato</span>
+      <span class="marquee__track" data-marquee-track aria-hidden="true">
+        <span>Vamos construir a sua marca</span><i>✦</i><span>Vamos construir a sua marca</span><i>✦</i>
+      </span>
+    </a>
+
+    <section id="contato" class="contact" aria-labelledby="contato-titulo">
+      <div class="contact__intro">
+        <h2 id="contato-titulo" class="display" data-split-heading>Conte sobre a sua marca</h2>
+        <p>Respondemos em até um dia útil com os próximos passos e uma proposta de diagnóstico.</p>
+      </div>
+
+      <form class="form" data-lead-form novalidate>
+        <div class="form__field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="name" type="text" autocomplete="name" required minlength="2">
+          <p class="form__error" aria-live="polite"></p>
+        </div>
+        <div class="form__field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="form__error" aria-live="polite"></p>
+        </div>
+        <div class="form__field form__field--full">
+          <label for="servico">O que você procura</label>
+          <select id="servico" name="service" required>
+            <option value="">Escolha um serviço</option>
+            <option value="branding">Branding e identidade visual</option>
+            <option value="redes">Redes sociais</option>
+            <option value="trafego">Tráfego pago</option>
+            <option value="site">Site ou landing page</option>
+            <option value="ia">Automações com IA</option>
+          </select>
+          <p class="form__error" aria-live="polite"></p>
+        </div>
+        <div class="form__field form__field--full">
+          <label for="mensagem">Sobre o projeto</label>
+          <textarea id="mensagem" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+        <button class="button" type="submit" data-magnetic>Enviar mensagem</button>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>© <span data-year>2026</span> Drª Branding · Qaialla Pereira</p>
-      <ul class="social">
+  <footer class="footer">
+    <p class="footer__wordmark" aria-hidden="true" data-footer-wordmark>Drª Branding</p>
+    <div class="footer__row">
+      <p>© <span data-year>2026</span> Drª Branding, por Qaialla Pereira</p>
+      <ul class="footer__social">
         <li><a href="https://www.instagram.com/drabranding.usa/" target="_blank" rel="noopener">Instagram EUA</a></li>
         <li><a href="https://www.instagram.com/drabranding.pt/" target="_blank" rel="noopener">Instagram Portugal</a></li>
       </ul>

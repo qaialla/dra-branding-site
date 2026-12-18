@@ -1,35 +1,29 @@
-/* Design tokens da marca: azul-marinho e dourado, tipografia serifada elegante. */
+/* Identidade: preto, branco e dourado. Tipografia de revista de moda. */
 :root {
-  --color-navy-900: #0b1a33;
-  --color-navy-800: #12264a;
-  --color-navy-700: #1c3564;
-  --color-gold-500: #c9a24a;
-  --color-gold-300: #e3c98a;
-  --color-ivory: #f8f5ee;
-  --color-ink: #1a1a1a;
-  --color-muted: #5c6475;
-  --color-error: #b3261e;
-  --color-success: #2e7d32;
+  --black: #000;
+  --white: #fff;
+  --gold: #c9a45c;
+  --gold-light: #e6cf9c;
+  --graphite: #1c1c1c;
+  --stone: #8a8a8a;
+  --error: #e5484d;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
 
-  /* Tipografia fluida: cresce com a tela, sem media queries. */
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
-  --step-3: clamp(2.2rem, 1.8rem + 2vw, 3.4rem);
-  --step-4: clamp(2.8rem, 2.1rem + 3.5vw, 5rem);
+  --step-1: clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem);
+  --step-2: clamp(1.8rem, 1.4rem + 2vw, 3rem);
+  --step-3: clamp(2.6rem, 1.8rem + 4vw, 5.5rem);
+  --step-hero: clamp(3.6rem, 1.5rem + 10vw, 12rem);
 
-  --space-xs: 0.5rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
   --space-s: 1rem;
-  --space-m: 1.5rem;
-  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
-  --space-xl: clamp(4rem, 3rem + 5vw, 7rem);
+  --space-m: 1.75rem;
+  --space-l: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  --space-xl: clamp(5rem, 3rem + 10vw, 11rem);
 
-  --radius: 4px;
-  --container: 72rem;
-  --shadow: 0 10px 30px rgb(11 26 51 / 0.12);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 5rem;
 }

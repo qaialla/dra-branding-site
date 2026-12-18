@@ -1,7 +1,7 @@
 # Drª Branding — Site institucional
 
 Site da **Drª Branding**, agência de gestão de marcas pessoais, branding, marketing e automações com IA.
-Projeto full stack: front-end em HTML, CSS e JavaScript puros, API em Python para receber contatos, auditoria automática de SEO e integração contínua com deploy no GitHub Pages.
+Projeto full stack: front-end cinematográfico em HTML, CSS e JavaScript (GSAP + Lenis), API em Python para receber contatos, auditoria automática de SEO e integração contínua com deploy no GitHub Pages.
 
 **Site no ar:** https://qaialla.github.io/dra-branding-site/
 
@@ -11,7 +11,8 @@ Projeto full stack: front-end em HTML, CSS e JavaScript puros, API em Python par
 |---|---|---|
 | Estrutura | HTML5 semântico | Landmarks, `aria-*`, link "pular para o conteúdo", dados estruturados Schema.org (JSON-LD), Open Graph |
 | Estilo | CSS moderno, sem framework | `@layer`, design tokens com custom properties, tipografia fluida com `clamp()`, grid responsivo sem media queries (`auto-fit` + `minmax`), contadores CSS, `:user-invalid`, `prefers-reduced-motion` |
-| Interação | JavaScript (ES Modules) | Menu mobile acessível, animação com `IntersectionObserver`, validação de formulário e envio com `fetch` |
+| Interação | JavaScript (ES Modules) | Menu mobile acessível, validação de formulário e envio com `fetch` |
+| Movimento | GSAP, ScrollTrigger, SplitText, Lenis | Abertura com contador e cortina, títulos letra por letra, faixas de palavras que reagem à rolagem, seção fixa com rolagem horizontal, cartas empilhadas, cursor personalizado e botões magnéticos |
 | Back-end | Python + FastAPI | Validação com Pydantic, gravação em SQLite com consultas parametrizadas, CORS restrito |
 | Qualidade | pytest, `node:test`, GitHub Actions | Testes da API, da validação e auditoria de SEO rodando a cada push; deploy só acontece se tudo passar |
 
@@ -28,7 +29,9 @@ Projeto full stack: front-end em HTML, CSS e JavaScript puros, API em Python par
 │   ├── components.css    # Botões, cabeçalho, cards, formulário, portfólio
 │   └── utilities.css     # Classes utilitárias (acessibilidade)
 ├── js/
-│   ├── main.js           # Comportamentos da página
+│   ├── main.js           # Menu e formulário
+│   ├── motion.js         # Camada cinematográfica (GSAP + Lenis)
+│   ├── vendor/           # Bibliotecas incluídas no projeto, sem depender de CDN
 │   ├── validation.js     # Regras de validação puras (testáveis)
 │   ├── validation.test.js
 │   └── config.js         # URL da API
@@ -45,7 +48,8 @@ Projeto full stack: front-end em HTML, CSS e JavaScript puros, API em Python par
 
 - **Validação nos dois lados.** O navegador valida para dar retorno rápido; a API valida de novo, porque o servidor nunca deve confiar só no front-end. As regras são as mesmas em `js/validation.js` e no modelo `Lead` de `api/app.py`.
 - **CSS em camadas.** Com `@layer`, a ordem de prioridade é declarada uma vez e os componentes não precisam de seletores cada vez mais específicos para sobrescrever estilos.
-- **Funciona sem JavaScript.** A classe `no-js` mantém o conteúdo visível se o script não carregar, e quem prefere menos movimento não vê as animações.
+- **Animação é aprimoramento, não requisito.** Todo estado inicial escondido é aplicado pelo JavaScript. Se as bibliotecas não carregarem, ou se a pessoa ativou "reduzir movimento" no sistema, a página aparece completa e estática, e a seção horizontal vira uma grade.
+- **Paleta preto, branco e dourado.** Seções brancas e pretas se alternam; o cabeçalho usa `mix-blend-mode: difference` para continuar legível sobre as duas.
 - **SEO como teste.** `tools/seo_audit.py` verifica título, descrição, `lang`, `h1` único, `alt` em imagens e `rel="noopener"`. No CI, um problema de SEO barra o deploy como qualquer bug.
 
 ## Como rodar

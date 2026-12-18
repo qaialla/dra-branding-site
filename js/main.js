@@ -1,35 +1,21 @@
 import { API_URL } from "./config.js";
 import { validateLead } from "./validation.js";
+import { initMotion } from "./motion.js";
 
-document.documentElement.classList.remove("no-js");
-
-// Cabeçalho ganha fundo ao rolar.
-const header = document.querySelector("[data-header]");
-const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+initMotion();
 
 // Menu mobile acessível: aria-expanded, Esc fecha, clique no link fecha.
-const toggle = document.querySelector("[data-nav-toggle]");
+const menuButton = document.querySelector("[data-menu-button]");
+const menuLabel = document.querySelector("[data-menu-label]");
 const nav = document.querySelector("[data-nav]");
 const setMenu = (open) => {
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.querySelector(".visually-hidden").textContent = open ? "Fechar menu" : "Abrir menu";
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuLabel.textContent = open ? "Fechar" : "Menu";
   nav.classList.toggle("is-open", open);
 };
-toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-// Animação de entrada com IntersectionObserver (sem biblioteca).
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add("is-visible");
-    observer.unobserve(entry.target);
-  }
-}, { threshold: 0.15 });
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
@@ -72,9 +58,9 @@ form.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     form.reset();
-    setStatus("Mensagem enviada! Em breve entraremos em contato.", "success");
+    setStatus("Mensagem enviada. Respondemos em até um dia útil.", "success");
   } catch {
-    setStatus("Não foi possível enviar agora. Tente de novo ou fale conosco pelo Instagram.", "error");
+    setStatus("A mensagem não foi enviada. Tente de novo ou fale conosco pelo Instagram.", "error");
   } finally {
     button.disabled = false;
   }
